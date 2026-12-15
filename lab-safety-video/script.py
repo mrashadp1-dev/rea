@@ -42,16 +42,23 @@ SCENES = [
         "Label every container,",
         "and never pour chemicals back into the stock bottle.",
     ]),
-    ("chem2", "Chemistry", [
-        "Use the fume cupboard for volatile or toxic substances.",
+   ("chem2", "Chemistry", [
         "When diluting, add acid to water,",
         "never water to acid.",
+        "Never mix chemicals unless the method tells you to.",
         "And smell only by wafting.",
     ]),
     ("chem3", "Chemistry", [
         "Point heated test tubes away from everyone.",
         "Never leave a lit Bunsen burner unattended.",
-        "And dispose of waste as directed, never down the sink by default.",
+        "And keep flammable liquids well away from any flame.",
+    ]),
+    ("fumehood", "Fume cupboard", [
+        "The fume cupboard only protects you when it's used properly.",
+        "Check the airflow indicator before you start.",
+        "Keep the sash at or below the marked height.",
+        "Work at least fifteen centimetres inside, and keep it uncluttered.",
+        "And never put your head inside.",
     ]),
     ("phys1", "Physics", [
         "Physics.",
@@ -81,6 +88,30 @@ SCENES = [
         "and use a sharps bin.",
         "Check for allergies to latex, plants or animals.",
         "Disinfect the benches, and wash hands after every practical.",
+    ]),
+    ("spillkit", "Spills and waste", [
+        "Spills and waste.",
+        "Every lab needs a spill kit, and everyone should know where it is.",
+        "Inside: absorbent pads and granules,",
+        "acid and alkali neutralisers,",
+        "gloves, goggles, a scoop, bags, and a warning sign.",
+    ]),
+    ("spillsteps", "Spill response", [
+        "When a spill happens, follow the same six steps.",
+        "Alert: warn everyone, and move students away.",
+        "Assess: if it's large, unknown, or highly toxic, evacuate and get help.",
+        "Put on gloves, goggles, and an apron before you approach.",
+        "Contain it with absorbent, from the outside in, and neutralise acids and alkalis.",
+        "Collect it into a heavy-duty bag, then seal and label it.",
+        "Finally, report it, and restock the kit.",
+    ]),
+    ("waste", "Waste disposal", [
+        "Waste goes in the right place, every time.",
+        "Chemical waste in labelled containers, never mixed.",
+        "Broken glass in the glass bin, not the general bin.",
+        "Sharps in the sharps bin.",
+        "Biological waste is disinfected or autoclaved first.",
+        "And nothing goes down the sink unless the data sheet says it's safe.",
     ]),
     ("emergency", "In an emergency", [
         "If something goes wrong, act fast.",

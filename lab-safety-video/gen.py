@@ -2,6 +2,7 @@
 import json, os, sys, subprocess, soundfile
 sys.path.insert(0, os.path.dirname(__file__))
 from script import SCENES
+import registry_bits as RB
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TIM = json.load(open(os.path.join(HERE, "timings.json")))
@@ -76,13 +77,13 @@ const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
 def scene_file(sid, theme, accent, css, html, js, dur):
     th = dict(THEMES[theme]); th["accent"] = accent
     return f"""<template>
-<style>{BASE_CSS % th}{css}</style>
+<style>{BASE_CSS % th}{RB.CSS}{css}</style>
 <div id="root" data-composition-id="{sid}" data-width="1920" data-height="1080">
 {html}
 </div>
 <script>
 const tl = gsap.timeline({{ paused: true }});
-{JS_HELPERS}
+{JS_HELPERS}{RB.JS}
 {js}
 tl.set({{}}, {{}}, {dur - 0.05:.2f});
 window.__timelines["{sid}"] = tl;
@@ -91,9 +92,9 @@ window.__timelines["{sid}"] = tl;
 """
 
 def chapter(sid, title, icon, accent, ink="#fff"):
-    html = f'''<div id="{sid}-wipe" class="wipe"></div>
+    html = RB.dwipe(f"{sid}-dw", accent) + f'''
 <div id="{sid}-big" class="bigtitle"><div id="{sid}-bigicon">{icon}</div><div class="h" style="font-size:150px;color:{ink}">{title}</div></div>'''
-    js = f'''tl.fromTo("#{sid}-wipe",{{xPercent:0}},{{xPercent:101,duration:0.7,ease:"power3.inOut"}},0.05);
+    js = f'''DW("#{sid}-dw",0.05);
 P("#{sid}-bigicon",0.35); R("#{sid}-big .h",0.45);'''
     return html, js
 
@@ -148,10 +149,10 @@ P("#w-n0",{t(1)});P("#w-n1",{t(2)});P("#w-n2",{t(3)});'''
         html = chip("Before the lesson" if sid == "before" else "After the lesson", acc) + f'''
 <div id="{sid}-h" class="h abs" style="left:150px;top:330px;font-size:120px">{head.replace("first", f'<span style="color:{acc}">first</span>').replace("safely", f'<span style="color:{acc}">safely</span>')}</div>
 <div id="{sid}-icon" class="abs" style="left:150px;top:640px">{flask(acc,150) if sid=="before" else cell(acc,150)}</div>''' + "".join(
-            f'<div id="{sid}-r{i}" class="row" style="top:{200+i*180}px">{tick_svg(f"{sid}-k{i}", acc)}<div class="cap">{it}</div></div>'
+            f'<div id="{sid}-r{i}" class="row" style="top:{200+i*180}px">{RB.check(f"{sid}-k{i}", acc, "rgba(255,199,44,.16)" if sid=="before" else "rgba(47,191,113,.16)", 84)}<div class="cap">{it}</div></div>'
             for i, it in enumerate(items))
         js = f'R("#{sid}-h",0.15);P("#{sid}-icon",0.4);' + "".join(
-            f'R("#{sid}-r{i}",{t(o)},{{x:60,y:0}});D("#{sid}-k{i}",{t(o)+0.35},0.4);' for i, o in enumerate(offs))
+            f'R("#{sid}-r{i}",{t(o)},{{x:60,y:0}});CK("#{sid}-k{i}",{t(o)+0.35});' for i, o in enumerate(offs))
         return "dark", acc, css, html, js
 
     if sid == "brief":
@@ -252,24 +253,23 @@ tl.set(["#p-ln0","#p-ln1","#p-ln2","#p-ln3"],{{opacity:1}},0);'''
         return "chem", CHEM, "", html, js
 
     if sid == "chem2":
-        hood = f'''<svg width="300" height="300" viewBox="0 0 300 300"><rect x="20" y="20" width="260" height="260" rx="14" fill="none" stroke="{CHEM}" stroke-width="8"/>
-<rect x="40" y="150" width="220" height="12" fill="{CHEM}"/><rect x="40" y="40" width="220" height="110" fill="{CHEM}" fill-opacity="0.12"/>
-<g id="c2-air"><path d="M90 130 v-70 M80 74 l10 -14 l10 14 M150 130 v-70 M140 74 l10 -14 l10 14 M210 130 v-70 M200 74 l10 -14 l10 14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-<path d="M110 260 h80 l-12 -60 h-56 z" fill="{BIO}" fill-opacity="0.7"/></svg>'''
         beaker = lambda liquid: f'<svg width="110" height="118" viewBox="0 0 150 160"><path d="M25 20 v120 q0 10 10 10 h80 q10 0 10 -10 v-120" fill="none" stroke="#fff" stroke-width="7"/><rect x="32" y="80" width="86" height="64" fill="{liquid}" fill-opacity="0.8"/></svg>'
+        mix = f'''<svg width="300" height="300" viewBox="0 0 300 300"><path d="M40 60 h50 v40 l20 40 v60 h-90 v-60 l20 -40 z" fill="{PHYS}" fill-opacity="0.6" stroke="#fff" stroke-width="6"/>
+<path d="M210 60 h50 v40 l20 40 v60 h-90 v-60 l20 -40 z" fill="{CHEM}" fill-opacity="0.6" stroke="#fff" stroke-width="6"/>
+<path d="M110 250 h80 l-10 40 h-60 z" fill="#fff" fill-opacity="0.3" stroke="#fff" stroke-width="6"/><path d="M100 170 L140 240 M200 170 L160 240" stroke="#fff" stroke-width="6" stroke-dasharray="10 10"/>
+<circle cx="150" cy="160" r="128" fill="none" stroke="{RED}" stroke-width="12"/><path d="M60 70 L240 250" stroke="{RED}" stroke-width="12"/></svg>'''
         waft = f'''<svg width="300" height="300" viewBox="0 0 300 300"><path d="M70 270 v-120 q0 -10 10 -10 h60 q10 0 10 10 v120 z" fill="none" stroke="#fff" stroke-width="7"/>
 <g id="c2-hand"><path d="M150 120 q40 -40 90 -30 l20 0 q10 0 10 10 q0 10 -10 10 l-40 0" fill="none" stroke="{CHEM}" stroke-width="10" stroke-linecap="round"/></g>
 <path d="M90 120 q10 -20 0 -40 q-10 -20 0 -40 M120 120 q10 -20 0 -40 q-10 -20 0 -40" stroke="#C9B6A6" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'''
         html = chip("Chemistry", CHEM) + f'''
-<div id="c2-a" class="col" style="left:150px;top:220px;width:480px">{hood}<div class="cap">Fume cupboard for volatile or toxic substances</div></div>
-<div id="c2-b" class="col" style="left:690px;top:240px;width:540px;gap:24px">
+<div id="c2-b" class="col" style="left:120px;top:250px;width:540px;gap:24px">
  <div id="c2-ok" class="card" style="position:relative;width:540px;padding:28px 30px;gap:24px">{beaker(PHYS)}<div style="text-align:left"><div class="h" style="font-size:40px;color:{BIO}">✓ Acid → water</div><div class="sub" style="font-size:28px">Add acid slowly to water</div></div></div>
  <div id="c2-no" class="card" style="position:relative;width:540px;padding:28px 30px;gap:24px">{beaker(CHEM)}<div style="text-align:left"><div class="h" style="font-size:40px;color:{RED}">✗ Water → acid</div><div class="sub" style="font-size:28px">Never: it can spit and boil</div></div></div>
 </div>
-<div id="c2-c" class="col" style="left:1290px;top:220px;width:480px">{waft}<div class="cap">Smell only by wafting — never sniff directly</div></div>'''
-        js = f'''R("#c2-a",{t(0)});tl.fromTo("#c2-air",{{y:20,opacity:0.3}},{{y:-10,opacity:1,duration:0.9,ease:"none",repeat:6}},{t(0)});
-R("#c2-ok",{t(1)});R("#c2-no",{t(2)});R("#c2-c",{t(3)});
-tl.fromTo("#c2-hand",{{rotation:-12}},{{rotation:12,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:5,transformOrigin:"0% 100%"}},{t(3)+0.3});'''
+<div id="c2-a" class="col" style="left:720px;top:230px;width:480px">{mix}<div class="cap" style="position:relative">Never mix chemicals<br><span style="position:relative;display:inline-block;white-space:nowrap">unless the method says so{RB.marker("c2-mk", "100%", YEL)}</span></div></div>
+<div id="c2-c" class="col" style="left:1290px;top:230px;width:480px">{waft}<div class="cap">Smell only by wafting, never sniff directly</div></div>'''
+        js = f'''R("#c2-ok",{t(0)});R("#c2-no",{t(1)});R("#c2-a",{t(2)});D("#c2-mk",{t(2)+0.9},0.6);R("#c2-c",{t(3)});
+tl.fromTo("#c2-hand",{{rotation:-12}},{{rotation:12,duration:0.45,ease:"sine.inOut",yoyo:true,repeat:3,transformOrigin:"0% 100%"}},{t(3)+0.3});'''
         return "chem", CHEM, "", html, js
 
     if sid == "chem3":
@@ -279,14 +279,16 @@ tl.fromTo("#c2-hand",{{rotation:-12}},{{rotation:12,duration:0.45,ease:"sine.inO
 <path d="M230 70 L310 20 M290 18 L312 18 L306 40" stroke="{YEL}" stroke-width="8" fill="none" stroke-linecap="round"/></svg>'''
         bunsen = f'''<svg width="300" height="300" viewBox="0 0 300 300"><rect x="130" y="140" width="40" height="120" fill="#9FB0C6"/><rect x="90" y="255" width="120" height="22" rx="6" fill="#9FB0C6"/>
 <g transform="translate(150 140)"><g id="c3-f2"><g transform="scale(1.8)">{flame}</g></g></g></svg>'''
-        sink = f'''<svg width="300" height="300" viewBox="0 0 300 300"><path d="M40 140 h220 l-20 90 h-180 z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M200 140 v-60 h-50 v20" fill="none" stroke="#fff" stroke-width="8"/>
-<circle cx="150" cy="185" r="110" fill="none" stroke="{RED}" stroke-width="12"/><path d="M72 107 L228 263" stroke="{RED}" stroke-width="12"/></svg>'''
+        flam = f'''<svg width="340" height="300" viewBox="0 0 340 300"><path d="M30 120 h60 v-30 h30 v30 h10 v150 h-100 z" fill="#5a4436" stroke="#fff" stroke-width="5"/>
+<g transform="translate(80 200) scale(0.42) translate(-100 -100)"><polygon points="100,8 192,100 100,192 8,100" fill="#fff" stroke="#E30613" stroke-width="14"/><path d="M100 150 C70 150 66 120 80 100 C84 112 92 114 94 108 C90 90 98 70 112 60 C110 78 128 92 128 118 C128 138 116 150 100 150 Z" fill="#111"/></g>
+<g transform="translate(280 260)"><rect x="-26" y="0" width="52" height="18" fill="#8a6a55"/><g id="c3-f3">{flame}</g></g>
+<path d="M150 230 H240 M150 230 l14 -10 M150 230 l14 10 M240 230 l-14 -10 M240 230 l-14 10" stroke="{YEL}" stroke-width="6" fill="none" stroke-linecap="round"/></svg>'''
         html = chip("Chemistry", CHEM) + f'''
 <div id="c3-a" class="col" style="left:150px;top:230px;width:480px">{tube}<div class="cap">Point heated tubes <b>away</b> from everyone</div></div>
 <div id="c3-b" class="col" style="left:720px;top:230px;width:480px">{bunsen}<div class="cap">Never leave a lit Bunsen burner unattended</div></div>
-<div id="c3-c" class="col" style="left:1290px;top:230px;width:480px">{sink}<div class="cap">Waste as directed — not down the sink by default</div></div>'''
+<div id="c3-c" class="col" style="left:1290px;top:230px;width:480px">{flam}<div class="cap">Keep flammable liquids well away from any flame</div></div>'''
         js = f'''R("#c3-a",{t(0)});R("#c3-b",{t(1)});R("#c3-c",{t(2)});
-tl.fromTo(["#c3-f1","#c3-f2"],{{scaleY:0.85}},{{scaleY:1.1,duration:0.18,ease:"sine.inOut",yoyo:true,repeat:{int(dur/0.18)},transformOrigin:"50% 100%"}},0);'''
+tl.fromTo(["#c3-f1","#c3-f2","#c3-f3"],{{scaleY:0.85}},{{scaleY:1.1,duration:0.18,ease:"sine.inOut",yoyo:true,repeat:{int(dur/0.18)},transformOrigin:"50% 100%"}},0);'''
         return "chem", CHEM, "", html, js
 
     if sid == "phys1":
@@ -388,20 +390,139 @@ R("#e-c",{t(3)});'''
         return "red", RED, css, html, js
 
     if sid == "close":
+        w1 = "Safety isn't a barrier to great science.".split(); w2 = "It's part of it.".split()
+        FAINT = "rgba(245,245,247,0.28)"
+        words = " ".join(f'<span id="cw{i}" style="color:{FAINT}">{w}</span>' for i, w in enumerate(w1)) + "<br>" + " ".join(
+            f'<span id="cw{len(w1)+i}" style="color:{FAINT}">{w}</span>' for i, w in enumerate(w2))
+        sw = []
+        span0 = T[1] - T[0] - 0.3
+        sw += [f'tl.to("#cw{i}",{{color:"#F5F7FA",duration:0.25,ease:"none"}},{t(0) + span0 * i / len(w1):.2f});' for i in range(len(w1))]
+        sw += [f'tl.to("#cw{len(w1)+i}",{{color:"{YEL}",duration:0.2,ease:"none"}},{t(1) + 0.22 * i:.2f});' for i in range(len(w2))]
+        sweep = "".join(sw)
         css = f"""#root .grid{{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:80px 80px;}}
 #root .stripe{{position:absolute;left:-200px;bottom:0;width:2400px;height:34px;background:repeating-linear-gradient(45deg,{YEL} 0 34px,#111 34px 68px);}}"""
         html = f'''<div class="grid"></div>
-<div id="cl-a" class="abs" style="left:150px;right:150px;top:330px;text-align:center"><div class="h" style="font-size:96px">Safety isn't a barrier<br>to great science.</div></div>
-<div id="cl-b" class="h abs" style="left:150px;right:150px;top:600px;text-align:center;font-size:110px;color:{YEL}">It's part of it.</div>
+<div id="cl-a" class="abs" style="left:150px;right:150px;top:330px;text-align:center"><div class="h" style="font-size:100px;line-height:1.2">{words}</div></div>
 <div id="cl-l" class="abs" style="opacity:0;left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;gap:50px">
  <div style="display:flex;gap:60px">{flask(CHEM,130)}{atom(PHYS,130)}{cell(BIO,130)}</div>
  <div class="h" style="font-size:120px">Safe labs, <span style="color:{YEL}">every lesson.</span></div>
  <div class="sub" style="font-size:36px">Chemistry · Physics · Biology</div></div>
 <div id="cl-s" class="stripe"></div>'''
-        js = f'''R("#cl-a",{t(0)},{{y:40,d:0.8}});R("#cl-b",{t(1)},{{y:0}});tl.fromTo("#cl-b",{{scale:1.3}},{{scale:1,duration:0.5,ease:"power3.out",transformOrigin:"50% 50%"}},{t(1)});
-OUT(["#cl-a","#cl-b"],{t(2)+0.5});R("#cl-l",{t(2)+0.85},{{y:40,d:0.8}});
+        js = f'''R("#cl-a",{t(0)-0.3},{{y:24,d:0.7}});{sweep}
+OUT("#cl-a",{t(2)+0.5});R("#cl-l",{t(2)+0.85},{{y:40,d:0.8}});
 tl.fromTo("#cl-s",{{x:0}},{{x:-96*3,duration:{dur},ease:"none"}},0);'''
         return "dark", YEL, css, html, js
+
+    if sid == "fumehood":
+        halo, ink = "rgba(47,191,113,.16)", BIO
+        rows = ["Check the airflow indicator", "Sash at or below the marked height", "Work 15 cm inside, keep it clear", "Never put your head inside"]
+        svg = f'''<svg class="abs" style="left:120px;top:230px" width="780" height="760" viewBox="0 0 780 760">
+<g id="fh-duct"><rect x="430" y="0" width="110" height="80" fill="#3a2c22" stroke="#C9B6A6" stroke-width="5"/></g>
+<rect x="240" y="80" width="500" height="560" rx="10" fill="#1f1712" stroke="#C9B6A6" stroke-width="7"/>
+<rect x="700" y="120" width="16" height="460" fill="#3a2c22"/>
+<path id="fh-air" d="M120 520 H 420 Q 640 520 640 330 V 20" fill="none" stroke="{PHYS}" stroke-width="7" stroke-dasharray="26 22" opacity="0.8"/>
+<rect x="240" y="600" width="500" height="34" fill="#5c4a3d"/><rect x="240" y="634" width="500" height="110" fill="#2A1F18" stroke="#C9B6A6" stroke-width="5"/>
+<path d="M150 380 H 290" stroke="{YEL}" stroke-width="5" stroke-dasharray="14 10"/><text x="20" y="390" font-family="Space Mono" font-weight="700" font-size="28" fill="{YEL}">MAX</text>
+<rect id="fh-sash" x="226" y="80" width="26" height="190" fill="{PHYS}" fill-opacity="0.45" stroke="#fff" stroke-width="5"/>
+<g id="fh-mon"><rect x="280" y="100" width="190" height="70" rx="10" fill="#111" stroke="#C9B6A6" stroke-width="4"/><circle id="fh-led" cx="314" cy="135" r="16" fill="{BIO}"/><text x="340" y="146" font-family="Space Mono" font-weight="700" font-size="30" fill="#fff">FLOW</text></g>
+<g id="fh-zone"><path d="M300 400 V 600" stroke="{YEL}" stroke-width="5" stroke-dasharray="12 10"/><path d="M246 560 H 300 M246 560 l12 -9 M246 560 l12 9 M300 560 l-12 -9 M300 560 l-12 9" stroke="{YEL}" stroke-width="4" fill="none"/>
+<text x="232" y="540" font-family="Space Mono" font-weight="700" font-size="30" fill="{YEL}">15 cm</text></g>
+<path d="M380 600 v-70 q0 -8 8 -8 h44 q8 0 8 8 v70" fill="{CHEM}" fill-opacity="0.75" stroke="#fff" stroke-width="5"/>
+<g id="fh-head" style="opacity:0"><circle cx="200" cy="320" r="46" fill="#D9A47E"/><rect x="150" y="360" width="80" height="140" rx="30" fill="#33496B"/>
+<circle cx="215" cy="330" r="120" fill="none" stroke="{RED}" stroke-width="12"/><path d="M130 245 L300 415" stroke="{RED}" stroke-width="12"/></g>
+</svg>'''
+        rws = "".join(f'<div id="fh-r{i}" class="card" style="left:960px;top:{250+i*170}px;width:810px;height:140px;padding:0 34px;gap:30px;opacity:0">'
+                      f'{RB.check(f"fh-k{i}", RED if i == 3 else ink, "rgba(229,56,59,.16)" if i == 3 else halo, 76)}<div class="cap" style="font-size:38px">{r}</div></div>' for i, r in enumerate(rows))
+        html = RB.lt("fh-lt", "Fume cupboard", "Chemistry · ventilation", CHEM) + svg + rws
+        js = f'''LT("#fh-lt",0.15);
+tl.fromTo("#fh-air",{{strokeDashoffset:0}},{{strokeDashoffset:-48*8,duration:{dur:.2f},ease:"none"}},0);
+R("#fh-r0",{t(1)},{{x:50,y:0}});CK("#fh-k0",{t(1)+0.3});tl.fromTo("#fh-led",{{opacity:0.25}},{{opacity:1,duration:0.3,yoyo:true,repeat:4}},{t(1)});
+R("#fh-r1",{t(2)},{{x:50,y:0}});CK("#fh-k1",{t(2)+0.3});tl.fromTo("#fh-sash",{{scaleY:1}},{{scaleY:1.684,duration:1.1,ease:"power2.inOut",transformOrigin:"50% 0%"}},{t(2)+0.2});
+R("#fh-r2",{t(3)},{{x:50,y:0}});CK("#fh-k2",{t(3)+0.3});tl.fromTo("#fh-zone",{{opacity:0}},{{opacity:1,duration:0.5}},{t(3)});
+R("#fh-r3",{t(4)},{{x:50,y:0}});CK("#fh-k3",{t(4)+0.3});P("#fh-head",{t(4)},{{s:0.8}});'''
+        return "chem", CHEM, "", html, js
+
+    if sid == "spillkit":
+        ch_html, ch_js = chapter(sid, "Spills &amp; waste", flask(YEL, 180), YEL, ink="#F5F7FA")
+        ic = {
+            "absorb": '<rect x="10" y="14" width="44" height="36" rx="6"/><path d="M10 28 h44 M10 40 h44"/>',
+            "neut": '<path d="M22 8 h20 M26 8 v16 L12 54 h40 L38 24 V8"/><path d="M20 42 h24"/>',
+            "ppe": '<rect x="6" y="22" width="52" height="22" rx="10"/><path d="M32 22 v22"/>',
+            "scoop": '<path d="M10 40 L34 16 L50 32 L26 56 Z"/><path d="M42 24 L58 8"/>',
+            "bag": '<path d="M14 18 h36 l4 40 H10 z"/><path d="M24 18 q8 -14 16 0"/>',
+            "sign": '<path d="M32 6 L58 54 H6 Z"/><path d="M32 22 v16 M32 46 v2"/>',
+        }
+        cards = [("absorb", "Absorbent", "Pads, pillows<br>&amp; granules"), ("neut", "Neutralisers", "Acid &amp; alkali<br>spill powders"),
+                 ("ppe", "PPE", "Gloves &amp; goggles"), ("scoop", "Scoop &amp; brush", "Plastic, for<br>collecting"),
+                 ("bag", "Waste bags", "Heavy-duty,<br>with labels"), ("sign", "Warning sign", "Keep people<br>away")]
+        cw, chh = 320, 270
+        grid = "".join(RB.gca_card(f"sk-c{i}", 760 + (i % 3) * (cw + 25), 250 + (i // 3) * (chh + 25), cw, chh, l, b, ic[k], YEL) for i, (k, l, b) in enumerate(cards))
+        kit = f'''<div id="sk-kit" class="col" style="left:150px;top:260px;width:520px;opacity:0"><svg width="380" height="380" viewBox="0 0 380 380">
+<path d="M60 120 h260 l-24 230 h-212 z" fill="{YEL}"/><rect x="40" y="90" width="300" height="44" rx="10" fill="#E0A800"/><path d="M150 90 q40 -60 80 0" fill="none" stroke="#E0A800" stroke-width="14"/>
+<rect x="100" y="190" width="180" height="70" rx="8" fill="#0F1B2D"/><text x="190" y="236" text-anchor="middle" font-family="Archivo Black" font-size="34" fill="{YEL}">SPILL KIT</text></svg>
+<div class="cap">Know where it is, and check it is stocked</div></div>'''
+        html = ch_html + chip("Spills &amp; waste", YEL) + kit + grid
+        cues = [t(2), t(3), t(4), t(4) + 0.4, t(4) + 0.8, t(4) + 1.4]
+        js = ch_js + f'OUT("#{sid}-big",{t(1)-0.4});R("#sk-kit",{t(1)});' + "".join(f'GCA("#sk-c{i}",{c:.2f});' for i, c in enumerate(cues))
+        return "dark", YEL, "", html, js
+
+    if sid == "spillsteps":
+        steps = [("Alert", "Warn everyone and move students away from the spill."),
+                 ("Assess", "Large, unknown or highly toxic? Evacuate and get help."),
+                 ("PPE on", "Gloves, goggles and apron before you approach."),
+                 ("Contain", "Ring it with absorbent from the outside in. Neutralise acids and alkalis."),
+                 ("Collect", "Scoop into a heavy-duty bag, then seal and label it."),
+                 ("Report", "Record the spill and restock the kit.")]
+        css = f"""#root .rail{{position:absolute;left:260px;top:260px;width:1400px;display:flex;justify-content:space-between;}}
+#root .rail-line{{position:absolute;left:310px;top:302px;width:1300px;height:6px;background:#2B4266;}}
+#root .rail-fill{{position:absolute;left:310px;top:302px;width:1300px;height:6px;background:{YEL};}}
+#root .st{{display:flex;flex-direction:column;align-items:center;gap:14px;width:100px;}}
+#root .st .n{{width:96px;height:96px;border-radius:999px;border:5px solid #2B4266;background:{NAVY};color:{MUTED};font-family:'Montserrat';font-weight:800;font-size:40px;display:grid;place-items:center;}}
+#root .st .n.on{{background:{YEL};border-color:{YEL};color:{NAVY};}}
+#root .st .lb{{font-family:'Space Mono',monospace;font-weight:700;font-size:30px;letter-spacing:.06em;text-transform:uppercase;color:{MUTED};white-space:nowrap;}}
+#root .scard{{position:absolute;left:360px;top:500px;width:1200px;height:380px;border-radius:28px;background:#F5F7FA;color:#18181b;padding:56px 64px;display:flex;flex-direction:column;gap:22px;box-shadow:0 26px 80px rgba(0,0,0,.35);opacity:0;}}
+#root .scard small{{font-family:'Space Mono';font-weight:700;font-size:28px;letter-spacing:.12em;color:#71717a;}}
+#root .scard strong{{font-family:'Montserrat';font-weight:800;font-size:80px;line-height:1;}}
+#root .scard p{{font-size:40px;line-height:1.3;color:#3f3f46;}}"""
+        rail = '<div class="rail-line"></div><div id="ss-fill" class="rail-fill"></div><div class="rail">' + "".join(
+            f'<div id="ss-s{i}" class="st"><div id="ss-n{i}" class="n">{i+1}</div><div class="lb">{n}</div></div>' for i, (n, _) in enumerate(steps)) + '</div>'
+        cards = "".join(f'<div id="ss-c{i}" class="scard"><small>STEP {i+1} OF 6</small><strong>{n}</strong><p>{d}</p></div>' for i, (n, d) in enumerate(steps))
+        html = RB.lt("ss-lt", "Spill response", "Same six steps, every time", YEL) + rail + cards
+        js = f'LT("#ss-lt",0.15);tl.fromTo(".st",{{scale:0.7,opacity:0}},{{scale:1,opacity:1,duration:0.28,stagger:0.08,ease:"back.out(1.8)"}},{t(0)+0.3});'
+        js += f''
+        for i in range(6):
+            ti = t(i + 1)
+            js += f'tl.fromTo("#ss-c{i}",{{y:28,opacity:0}},{{y:0,opacity:1,duration:0.42,ease:"power3.out"}},{ti});'
+            if i < 5:
+                js += f'tl.to("#ss-c{i}",{{opacity:0,y:-16,duration:0.25,ease:"power2.in"}},{t(i + 2) - 0.25});'
+            js += f'tl.set("#ss-n{i}",{{className:"n on"}},{ti});tl.fromTo("#ss-n{i}",{{scale:1}},{{scale:1.16,duration:0.16,yoyo:true,repeat:1,ease:"power1.inOut"}},{ti});'
+            js += f'tl.fromTo("#ss-fill",{{scaleX:{max(i-1,0)/5:.3f}}},{{scaleX:{i/5:.3f},duration:0.4,ease:"power2.out",transformOrigin:"0% 50%",immediateRender:{"true" if i==0 else "false"}}},{ti});'
+        return "dark", YEL, css, html, js
+
+    if sid == "waste":
+        bins = [
+            ("Chemical waste", f'''<rect x="50" y="60" width="140" height="170" rx="16" fill="{CHEM}"/><rect x="80" y="30" width="44" height="34" rx="6" fill="#C2571F"/><path d="M150 60 v-14 h30 v40" fill="none" stroke="#C2571F" stroke-width="10"/>
+<rect x="70" y="120" width="100" height="70" rx="8" fill="#fff"/><path d="M84 140 h72 M84 160 h50" stroke="#111" stroke-width="7"/>''', "Labelled container,", "never mixed"),
+            ("Broken glass", f'''<path d="M40 70 h160 v160 h-160 z" fill="#C8A374"/><path d="M40 70 l30 -30 h160 l-30 30 z" fill="#E0BF92"/><path d="M200 70 l30 -30 v160 l-30 30 z" fill="#A9845A"/>
+<text x="120" y="170" text-anchor="middle" font-family="Archivo Black" font-size="34" fill="#4a3519">GLASS</text>''', "Glass box,", "not the general bin"),
+            ("Sharps", f'''<path d="M60 80 h120 l-10 150 h-100 z" fill="{YEL}"/><rect x="50" y="56" width="140" height="30" rx="6" fill="#C9361C"/><rect x="100" y="62" width="40" height="10" rx="4" fill="#fff"/>
+<path d="M70 120 h100" stroke="#C9361C" stroke-width="8"/>''', "Sharps bin", "for blades &amp; needles"),
+            ("Biological", f'''<path d="M60 70 q60 -30 120 0 l10 160 h-140 z" fill="#E76F51"/><circle cx="120" cy="150" r="34" fill="none" stroke="#111" stroke-width="9"/><circle cx="120" cy="150" r="9" fill="#111"/>
+<path d="M104 60 l16 -26 l16 26" fill="none" stroke="#C2571F" stroke-width="8"/>''', "Disinfect or autoclave", "before disposal"),
+            ("The sink", f'''<path d="M40 130 h160 l-16 90 h-128 z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M160 130 v-60 h-40 v20" fill="none" stroke="#fff" stroke-width="8"/>
+<rect x="150" y="150" width="80" height="96" rx="6" fill="#fff"/><text x="190" y="190" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="{CHEM}">SDS</text><path d="M168 214 l14 12 l26 -30" fill="none" stroke="{BIO}" stroke-width="8"/>''', "Only if the SDS", "says it's safe"),
+        ]
+        css = """#root .bin{position:absolute;top:370px;width:320px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;opacity:0;}
+#root .bin .bt{font-family:'Montserrat';font-weight:800;font-size:40px;}
+#root .bin .bd{font-size:32px;line-height:1.3;color:#9FB0C6;}"""
+        body = "".join(
+            f'<div id="w-b{i}" class="bin" style="left:{110+i*345}px"><svg width="240" height="250" viewBox="0 0 240 250">{svg}</svg><div class="bt">{n}</div>'
+            f'<div class="bd">{a}<br><span style="position:relative;display:inline-block;color:#F5F7FA">{b}{RB.marker(f"w-mk{i}", 260, YEL) if i == 0 else ""}</span></div></div>'
+            for i, (n, svg, a, b) in enumerate(bins))
+        html = RB.lt("w-lt", "Waste disposal", "Right waste, right place", BIO) + f'''
+<div id="w-h" class="h abs" style="left:150px;top:250px;font-size:64px;opacity:0">The right place, <span style="color:{YEL}">every time.</span></div>''' + body
+        js = f'LT("#w-lt",0.15);R("#w-h",{t(0)});' + "".join(f'P("#w-b{i}",{t(i+1)},{{s:0.7}});' for i in range(5)) + f'D("#w-mk0",{t(1)+1.3},0.6);'
+        return "dark", BIO, css, html, js
 
     raise ValueError(sid)
 
@@ -419,7 +540,13 @@ def main():
         hosts.append(f'<div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{cur:.2f}" data-duration="{dur:.2f}" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>')
         audio.append(f'<audio id="vo-{sid}" class="clip" src="assets/vo/{sid}.wav" data-start="{cur+LEAD:.2f}" data-duration="{soundfile.info(os.path.join(HERE,'assets/vo',sid+'.wav')).duration:.2f}" data-track-index="2" data-volume="1"></audio>')
         st = tm["starts"]
-        if sid in ("chem1", "phys1", "bio1"):
+        if sid == "fumehood":
+            sfx += [("click-soft", cur + LEAD + st[i] + 0.3, 0.5) for i in (1, 2, 3, 4)]
+        if sid == "spillsteps":
+            sfx += [("click-soft", cur + LEAD + st[i], 0.5) for i in range(1, 7)]
+        if sid == "waste":
+            sfx += [("pop", cur + LEAD + st[i], 0.35) for i in range(1, 6)]
+        if sid in ("chem1", "phys1", "bio1", "spillkit"):
             sfx.append(("whoosh", cur + 0.05, 0.35))
         if sid == "emergency":
             sfx.append(("impact-bass-1", cur + LEAD + st[0], 0.3))

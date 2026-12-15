@@ -11,6 +11,28 @@
 #root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
 #root .wipe { position:absolute; inset:0; background:#FF7A3D; z-index:50; }
 #root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+
+/* success-check */
+#root .hf-transition-success-check { display:grid; place-items:center; flex:none; width:var(--hf-check-size,82px); height:var(--hf-check-size,82px); border-radius:999px; background:var(--hf-check-halo,#dcfce7); color:var(--hf-check-ink,#16a34a); }
+#root .hf-transition-success-check svg { width:var(--hf-check-mark-size,64px); height:var(--hf-check-mark-size,64px); fill:none; stroke:currentColor; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; filter:blur(var(--hf-check-blur,0px)); transform:rotate(var(--hf-check-rotate,0deg)) scale(var(--hf-check-scale,1)); }
+#root .hf-transition-success-check circle { opacity:0.28; }
+#root .hf-transition-success-check path { stroke-dasharray:36; stroke-dashoffset:var(--hf-check-dash,0); }
+/* lt-stack-bars */
+#root .lt { position:absolute; left:150px; top:84px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; z-index:30; }
+#root .lt-namebar { background:#141518; padding:14px 30px; }
+#root .lt-name { font-family:'Archivo Black',sans-serif; font-size:46px; color:#fff; line-height:1; letter-spacing:-0.01em; text-transform:uppercase; white-space:nowrap; }
+#root .lt-rolebar { padding:9px 22px; margin-left:14px; }
+#root .lt-role { font-family:'Space Mono',monospace; font-size:28px; font-weight:700; color:#141518; line-height:1; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; }
+/* directional-wipe, full frame */
+#root .dw { position:absolute; inset:0; z-index:60; pointer-events:none; }
+#root .dw .from { position:absolute; inset:0; clip-path:inset(0 0 0 var(--dw-l,0%)); }
+#root .dw .fx { position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent); mix-blend-mode:screen; transform:translateX(var(--dw-fx,-110%)); }
+#root .dw .rgb { position:absolute; inset:0; opacity:var(--dw-ro,0); background:linear-gradient(90deg,rgba(239,68,68,.35),transparent,rgba(34,211,238,.35)); transform:translateX(var(--dw-rx,0px)); }
+/* grid-card-assemble token card */
+#root .gca-card { position:absolute; display:flex; flex-direction:column; gap:18px; padding:30px; border:1px solid #38404e; border-radius:22px; background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 40%),#141a23; }
+#root .gca-label { font-family:'Space Mono',monospace; font-weight:700; font-size:28px; letter-spacing:0.12em; text-transform:uppercase; color:#F5F7FA; }
+#root .gca-body { font-size:28px; line-height:1.3; color:#9FB0C6; }
+#root .gca-icon path, #root .gca-icon rect, #root .gca-icon circle { fill:none; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
 </style>
 <div id="root" data-composition-id="chem3" data-width="1920" data-height="1080">
 <div class="chip"><span class="dot"></span>Chemistry</div>
@@ -19,8 +41,10 @@
 <path d="M230 70 L310 20 M290 18 L312 18 L306 40" stroke="#FFC72C" stroke-width="8" fill="none" stroke-linecap="round"/></svg><div class="cap">Point heated tubes <b>away</b> from everyone</div></div>
 <div id="c3-b" class="col" style="left:720px;top:230px;width:480px"><svg width="300" height="300" viewBox="0 0 300 300"><rect x="130" y="140" width="40" height="120" fill="#9FB0C6"/><rect x="90" y="255" width="120" height="22" rx="6" fill="#9FB0C6"/>
 <g transform="translate(150 140)"><g id="c3-f2"><g transform="scale(1.8)"><path d="M0 0 C-20 -10 -18 -40 0 -70 C18 -40 20 -10 0 0 Z" fill="#3FA7F5"/><path d="M0 0 C-10 -6 -9 -24 0 -42 C9 -24 10 -6 0 0 Z" fill="#FFC72C"/></g></g></g></svg><div class="cap">Never leave a lit Bunsen burner unattended</div></div>
-<div id="c3-c" class="col" style="left:1290px;top:230px;width:480px"><svg width="300" height="300" viewBox="0 0 300 300"><path d="M40 140 h220 l-20 90 h-180 z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M200 140 v-60 h-50 v20" fill="none" stroke="#fff" stroke-width="8"/>
-<circle cx="150" cy="185" r="110" fill="none" stroke="#E5383B" stroke-width="12"/><path d="M72 107 L228 263" stroke="#E5383B" stroke-width="12"/></svg><div class="cap">Waste as directed — not down the sink by default</div></div>
+<div id="c3-c" class="col" style="left:1290px;top:230px;width:480px"><svg width="340" height="300" viewBox="0 0 340 300"><path d="M30 120 h60 v-30 h30 v30 h10 v150 h-100 z" fill="#5a4436" stroke="#fff" stroke-width="5"/>
+<g transform="translate(80 200) scale(0.42) translate(-100 -100)"><polygon points="100,8 192,100 100,192 8,100" fill="#fff" stroke="#E30613" stroke-width="14"/><path d="M100 150 C70 150 66 120 80 100 C84 112 92 114 94 108 C90 90 98 70 112 60 C110 78 128 92 128 118 C128 138 116 150 100 150 Z" fill="#111"/></g>
+<g transform="translate(280 260)"><rect x="-26" y="0" width="52" height="18" fill="#8a6a55"/><g id="c3-f3"><path d="M0 0 C-20 -10 -18 -40 0 -70 C18 -40 20 -10 0 0 Z" fill="#3FA7F5"/><path d="M0 0 C-10 -6 -9 -24 0 -42 C9 -24 10 -6 0 0 Z" fill="#FFC72C"/></g></g>
+<path d="M150 230 H240 M150 230 l14 -10 M150 230 l14 10 M240 230 l-14 -10 M240 230 l-14 10" stroke="#FFC72C" stroke-width="6" fill="none" stroke-linecap="round"/></svg><div class="cap">Keep flammable liquids well away from any flame</div></div>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
@@ -30,9 +54,20 @@ const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,du
 const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
 const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
 
+const CK=(s,t)=>{tl.fromTo(s+' svg',{opacity:0,'--hf-check-scale':0.72,'--hf-check-rotate':'-18deg','--hf-check-blur':'7px'},{opacity:1,'--hf-check-scale':1,'--hf-check-rotate':'0deg','--hf-check-blur':'0px',duration:0.34,ease:'back.out(1.8)'},t);
+ tl.fromTo(s+' path',{'--hf-check-dash':36},{'--hf-check-dash':0,duration:0.42,ease:'power2.out'},t+0.12);};
+const LT=(s,t,out)=>{tl.fromTo(s+' .lt-namebar',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:0.5,ease:'power4.out'},t);
+ tl.fromTo(s+' .lt-rolebar',{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:0.5,ease:'power4.out'},t+0.24);
+ if(out){tl.to(s+' .lt-rolebar',{clipPath:'inset(0 0 0 100%)',duration:0.32,ease:'power3.in'},out);tl.to(s+' .lt-namebar',{clipPath:'inset(0 100% 0 0)',duration:0.36,ease:'power3.in'},out+0.07);}};
+const DW=(s,t)=>{tl.fromTo(s+' .from',{'--dw-l':'0%'},{'--dw-l':'100%',duration:0.9,ease:'power3.inOut'},t);
+ tl.fromTo(s+' .fx',{'--dw-fx':'-110%'},{'--dw-fx':'110%',duration:0.58,ease:'power2.inOut'},t+0.18);
+ tl.fromTo(s+' .rgb',{'--dw-ro':0,'--dw-rx':'-16px'},{'--dw-ro':1,'--dw-rx':'16px',repeat:3,yoyo:true,duration:0.07,ease:'steps(1)'},t+0.32);};
+const GCA=(s,t)=>{tl.fromTo(s,{opacity:0,y:26},{opacity:1,y:0,duration:0.65,ease:'power3.out'},t);
+ document.querySelectorAll(s+' .gca-icon path,'+s+' .gca-icon rect,'+s+' .gca-icon circle').forEach(p=>{const L=Math.ceil(p.getTotalLength());p.style.strokeDasharray=L;tl.fromTo(p,{strokeDashoffset:L},{strokeDashoffset:0,duration:0.6,ease:'power2.inOut'},t+0.1);});};
+
 R("#c3-a",0.5);R("#c3-b",3.011);R("#c3-c",5.686);
-tl.fromTo(["#c3-f1","#c3-f2"],{scaleY:0.85},{scaleY:1.1,duration:0.18,ease:"sine.inOut",yoyo:true,repeat:58,transformOrigin:"50% 100%"},0);
-tl.set({}, {}, 10.47);
+tl.fromTo(["#c3-f1","#c3-f2","#c3-f3"],{scaleY:0.85},{scaleY:1.1,duration:0.18,ease:"sine.inOut",yoyo:true,repeat:53,transformOrigin:"50% 100%"},0);
+tl.set({}, {}, 9.56);
 window.__timelines["chem3"] = tl;
 </script>
 </template>
