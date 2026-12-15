@@ -1,0 +1,45 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#F5F7FA; background:#0F1B2D; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#9FB0C6; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#FFC72C; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#9FB0C6; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#172A45; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#FFC72C; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+#root .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:80px 80px;}
+#root .stripe{position:absolute;left:-200px;bottom:0;width:2400px;height:34px;background:repeating-linear-gradient(45deg,#FFC72C 0 34px,#111 34px 68px);}
+#root .pill{padding:14px 34px;border-radius:999px;font-family:'Montserrat';font-weight:700;font-size:32px;color:#0F1B2D;}</style>
+<div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+<div class="grid"></div>
+<div class="abs" style="left:0;right:0;top:200px;display:flex;justify-content:center;gap:70px">
+ <div id="t-i1"><svg width="140" height="140" viewBox="0 0 120 120"><path d="M30 104 L58 54 V16 h24" fill="none"/>
+<path d="M46 14 h28 M52 14 v40 L24 104 h72 L68 54 V14" fill="none" stroke="#FF7A3D" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M36 84 h48 l10 18 h-68 z" fill="#FF7A3D" opacity="0.85"/><circle cx="56" cy="70" r="4" fill="#FF7A3D"/><circle cx="66" cy="62" r="3" fill="#FF7A3D"/></svg></div><div id="t-i2"><svg width="140" height="140" viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="50" ry="18" fill="none" stroke="#3FA7F5" stroke-width="6" transform="rotate(0 60 60)"/><ellipse cx="60" cy="60" rx="50" ry="18" fill="none" stroke="#3FA7F5" stroke-width="6" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="50" ry="18" fill="none" stroke="#3FA7F5" stroke-width="6" transform="rotate(120 60 60)"/><circle cx="60" cy="60" r="10" fill="#3FA7F5"/></svg></div><div id="t-i3"><svg width="140" height="140" viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="50" ry="42" fill="#2FBF71" fill-opacity="0.18" stroke="#2FBF71" stroke-width="6"/>
+<circle cx="66" cy="56" r="16" fill="#2FBF71"/><circle cx="36" cy="72" r="5" fill="#2FBF71"/><circle cx="84" cy="84" r="4" fill="#2FBF71"/><circle cx="40" cy="42" r="4" fill="#2FBF71"/></svg></div></div>
+<div id="t-h" class="h abs" style="left:0;right:0;top:420px;text-align:center;font-size:132px">Safe labs, <span style="color:#FFC72C">every lesson.</span></div>
+<div id="t-s" class="abs sub" style="left:0;right:0;top:600px;text-align:center;font-size:40px;color:#9FB0C6">A practical safety guide for science teachers</div>
+<div class="abs" style="left:0;right:0;top:700px;display:flex;justify-content:center;gap:28px">
+ <div id="t-p1" class="pill" style="background:#FF7A3D">Chemistry</div><div id="t-p2" class="pill" style="background:#3FA7F5">Physics</div><div id="t-p3" class="pill" style="background:#2FBF71">Biology</div></div>
+<div id="t-stripe" class="stripe"></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+tl.fromTo(["#t-i1","#t-i2","#t-i3"],{scale:0.85},{scale:1,duration:1.2,stagger:0.15,ease:"power2.out",transformOrigin:"50% 50%"},0);
+tl.fromTo("#t-i2 svg",{rotation:0},{rotation:120,duration:7.74,ease:"none",transformOrigin:"50% 50%"},0);
+R("#t-h",0.5,{y:60,d:0.8}); R("#t-s",2.325); R("#t-p1",3.9250000000000003);R("#t-p2",4.325);R("#t-p3",4.725);
+tl.fromTo("#t-stripe",{x:0},{x:-96*3,duration:7.74,ease:"none"},0);
+tl.set({}, {}, 7.69);
+window.__timelines["title"] = tl;
+</script>
+</template>

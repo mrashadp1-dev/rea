@@ -1,0 +1,34 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#12301F; background:#F2F7F1; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#1E6B3F; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#2FBF71; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#4D6B58; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#FFFFFF; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#2FBF71; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+#root .card{width:780px;height:250px;}
+#root .card .cap{font-size:42px;}
+#root .card.hl{background:#FFC72C;color:#0F1B2D;}
+#root .ic{position:relative;width:130px;height:130px;flex:none;}
+#root .ic .no{position:absolute;left:-10px;top:-10px;}</style>
+<div id="root" data-composition-id="bio2" data-width="1920" data-height="1080">
+<div class="chip"><span class="dot"></span>Biology</div><div id="bio2-h" class="h abs" style="left:150px;top:150px;font-size:84px">Dissection &amp; hygiene</div><div id="bio2-c0" class="card" style="left:150px;top:300px;box-shadow:0 8px 30px rgba(20,60,35,.10)"><div class="ic"><svg width="130" height="130" viewBox="0 0 120 120"><path d="M14 64 L70 54 L104 58 L70 66 Z" fill="#9FB0C6"/><rect x="0" y="58" width="30" height="14" rx="5" fill="#4D6B58"/><path d="M60 86 H104 M94 76 L106 86 L94 96" stroke="#2FBF71" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div><div class="cap">Cut <b>away</b> from the body</div></div><div id="bio2-c1" class="card" style="left:990px;top:300px;box-shadow:0 8px 30px rgba(20,60,35,.10)"><div class="ic"><svg width="130" height="130" viewBox="0 0 120 120"><rect x="26" y="34" width="68" height="70" rx="8" fill="#FFC72C"/><rect x="20" y="24" width="80" height="16" rx="4" fill="#C9361C"/><path d="M50 30 h20" stroke="#fff" stroke-width="5"/></svg></div><div class="cap">Blades go in the<br>sharps bin</div></div><div id="bio2-c2" class="card" style="left:150px;top:600px;box-shadow:0 8px 30px rgba(20,60,35,.10)"><div class="ic"><svg width="130" height="130" viewBox="0 0 120 120"><path d="M60 16 L104 96 H16 Z" fill="none" stroke="#FF7A3D" stroke-width="8" stroke-linejoin="round"/><rect x="55" y="44" width="10" height="28" rx="4" fill="#FF7A3D"/><circle cx="60" cy="83" r="6" fill="#FF7A3D"/></svg></div><div class="cap">Check allergies:<br>latex, plants, animals</div></div><div id="bio2-c3" class="card" style="left:990px;top:600px;box-shadow:0 8px 30px rgba(20,60,35,.10)"><div class="ic"><svg width="130" height="130" viewBox="0 0 120 120"><path d="M30 100 V60 q0 -10 10 -10 h30 v50 z" fill="#2FBF71"/><rect x="40" y="30" width="22" height="20" fill="#2FBF71"/><path d="M62 36 h22" stroke="#2FBF71" stroke-width="7"/><circle cx="96" cy="30" r="4" fill="#3FA7F5"/><circle cx="104" cy="42" r="4" fill="#3FA7F5"/><circle cx="94" cy="50" r="4" fill="#3FA7F5"/></svg></div><div class="cap">Disinfect benches,<br>wash hands after</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+tl.set("#bio2-h",{opacity:1},0);R("#bio2-h",0.1);R("#bio2-c0",0.5);R("#bio2-c1",2.902);R("#bio2-c2",4.351);R("#bio2-c3",7.676);P("#bio2-c3 .ic",7.876);
+tl.set({}, {}, 12.17);
+window.__timelines["bio2"] = tl;
+</script>
+</template>

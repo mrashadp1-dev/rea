@@ -1,0 +1,38 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#F5F7FA; background:#0F1B2D; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#9FB0C6; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#2FBF71; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#9FB0C6; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#172A45; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#2FBF71; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+#root .row{position:absolute;left:820px;width:950px;height:150px;border-radius:26px;background:#172A45;display:flex;align-items:center;gap:36px;padding:0 40px;}
+#root .row .cap{font-size:42px;}</style>
+<div id="root" data-composition-id="after" data-width="1920" data-height="1080">
+<div class="chip"><span class="dot"></span>After the lesson</div>
+<div id="after-h" class="h abs" style="left:150px;top:330px;font-size:120px">Finish<br><span style="color:#2FBF71">safely</span>.</div>
+<div id="after-icon" class="abs" style="left:150px;top:640px"><svg width="150" height="150" viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="50" ry="42" fill="#2FBF71" fill-opacity="0.18" stroke="#2FBF71" stroke-width="6"/>
+<circle cx="66" cy="56" r="16" fill="#2FBF71"/><circle cx="36" cy="72" r="5" fill="#2FBF71"/><circle cx="84" cy="84" r="4" fill="#2FBF71"/><circle cx="40" cy="42" r="4" fill="#2FBF71"/></svg></div><div id="after-r0" class="row" style="top:200px"><svg class="tickbox" width="84" height="84" viewBox="0 0 84 84"><rect x="4" y="4" width="76" height="76" rx="16" fill="none" stroke="#2FBF71" stroke-width="5"/>
+<path id="after-k0" d="M20 44 L36 60 L64 26" fill="none" stroke="#2FBF71" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg><div class="cap">Clean the benches</div></div><div id="after-r1" class="row" style="top:380px"><svg class="tickbox" width="84" height="84" viewBox="0 0 84 84"><rect x="4" y="4" width="76" height="76" rx="16" fill="none" stroke="#2FBF71" stroke-width="5"/>
+<path id="after-k1" d="M20 44 L36 60 L64 26" fill="none" stroke="#2FBF71" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg><div class="cap">Dispose of waste correctly</div></div><div id="after-r2" class="row" style="top:560px"><svg class="tickbox" width="84" height="84" viewBox="0 0 84 84"><rect x="4" y="4" width="76" height="76" rx="16" fill="none" stroke="#2FBF71" stroke-width="5"/>
+<path id="after-k2" d="M20 44 L36 60 L64 26" fill="none" stroke="#2FBF71" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg><div class="cap">Lock chemicals &amp; sources away</div></div><div id="after-r3" class="row" style="top:740px"><svg class="tickbox" width="84" height="84" viewBox="0 0 84 84"><rect x="4" y="4" width="76" height="76" rx="16" fill="none" stroke="#2FBF71" stroke-width="5"/>
+<path id="after-k3" d="M20 44 L36 60 L64 26" fill="none" stroke="#2FBF71" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg><div class="cap">Record incidents &amp; near misses</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+R("#after-h",0.15);P("#after-icon",0.4);R("#after-r0",1.715,{x:60,y:0});D("#after-k0",2.065,0.4);R("#after-r1",2.986,{x:60,y:0});D("#after-k1",3.3360000000000003,0.4);R("#after-r2",4.818,{x:60,y:0});D("#after-k2",5.167999999999999,0.4);R("#after-r3",6.947,{x:60,y:0});D("#after-k3",7.297,0.4);
+tl.set({}, {}, 10.01);
+window.__timelines["after"] = tl;
+</script>
+</template>

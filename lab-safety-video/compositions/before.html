@@ -1,0 +1,39 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#F5F7FA; background:#0F1B2D; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#9FB0C6; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#FFC72C; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#9FB0C6; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#172A45; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#FFC72C; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+#root .row{position:absolute;left:820px;width:950px;height:150px;border-radius:26px;background:#172A45;display:flex;align-items:center;gap:36px;padding:0 40px;}
+#root .row .cap{font-size:42px;}</style>
+<div id="root" data-composition-id="before" data-width="1920" data-height="1080">
+<div class="chip"><span class="dot"></span>Before the lesson</div>
+<div id="before-h" class="h abs" style="left:150px;top:330px;font-size:120px">Prepare<br><span style="color:#FFC72C">first</span>.</div>
+<div id="before-icon" class="abs" style="left:150px;top:640px"><svg width="150" height="150" viewBox="0 0 120 120"><path d="M30 104 L58 54 V16 h24" fill="none"/>
+<path d="M46 14 h28 M52 14 v40 L24 104 h72 L68 54 V14" fill="none" stroke="#FFC72C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M36 84 h48 l10 18 h-68 z" fill="#FFC72C" opacity="0.85"/><circle cx="56" cy="70" r="4" fill="#FFC72C"/><circle cx="66" cy="62" r="3" fill="#FFC72C"/></svg></div><div id="before-r0" class="row" style="top:200px"><svg class="tickbox" width="84" height="84" viewBox="0 0 84 84"><rect x="4" y="4" width="76" height="76" rx="16" fill="none" stroke="#FFC72C" stroke-width="5"/>
+<path id="before-k0" d="M20 44 L36 60 L64 26" fill="none" stroke="#FFC72C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg><div class="cap">Read the risk assessment</div></div><div id="before-r1" class="row" style="top:380px"><svg class="tickbox" width="84" height="84" viewBox="0 0 84 84"><rect x="4" y="4" width="76" height="76" rx="16" fill="none" stroke="#FFC72C" stroke-width="5"/>
+<path id="before-k1" d="M20 44 L36 60 L64 26" fill="none" stroke="#FFC72C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg><div class="cap">Read the safety data sheets (SDS)</div></div><div id="before-r2" class="row" style="top:560px"><svg class="tickbox" width="84" height="84" viewBox="0 0 84 84"><rect x="4" y="4" width="76" height="76" rx="16" fill="none" stroke="#FFC72C" stroke-width="5"/>
+<path id="before-k2" d="M20 44 L36 60 L64 26" fill="none" stroke="#FFC72C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg><div class="cap">Trial the practical yourself</div></div><div id="before-r3" class="row" style="top:740px"><svg class="tickbox" width="84" height="84" viewBox="0 0 84 84"><rect x="4" y="4" width="76" height="76" rx="16" fill="none" stroke="#FFC72C" stroke-width="5"/>
+<path id="before-k3" d="M20 44 L36 60 L64 26" fill="none" stroke="#FFC72C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg><div class="cap">Check equipment &amp; emergency kit</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+R("#before-h",0.15);P("#before-icon",0.4);R("#before-r0",0.5,{x:60,y:0});D("#before-k0",0.85,0.4);R("#before-r1",2.998,{x:60,y:0});D("#before-k1",3.3480000000000003,0.4);R("#before-r2",4.641,{x:60,y:0});D("#before-k2",4.991,0.4);R("#before-r3",6.578,{x:60,y:0});D("#before-k3",6.928,0.4);
+tl.set({}, {}, 10.06);
+window.__timelines["before"] = tl;
+</script>
+</template>

@@ -1,0 +1,33 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#F5F7FA; background:#0B2545; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#A9C7E8; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#3FA7F5; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#A9C7E8; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#123563; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#3FA7F5; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+#root .bp{position:absolute;inset:0;background-image:linear-gradient(rgba(169,199,232,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(169,199,232,.08) 2px,transparent 2px);background-size:60px 60px;}
+#root .row{position:absolute;left:900px;width:870px;height:180px;border-radius:26px;background:#123563;display:flex;align-items:center;gap:40px;padding:0 44px;}
+#root .row .h{font-size:46px;} #root .row .sub{font-size:30px;}</style>
+<div id="root" data-composition-id="phys3" data-width="1920" data-height="1080">
+<div class="bp"></div><div class="chip"><span class="dot"></span>Physics · Radioactive sources</div><div id="ph3-t" class="abs" style="left:190px;top:260px"><svg width="560" height="560" viewBox="-160 -160 320 320"><circle r="155" fill="#FFC72C"/><g id="ph3-tr"><path d="M0 0 L-60.0 -103.9 A120 120 0 0 1 60.0 -103.9 Z" fill="#111"/><path d="M0 0 L120.0 0.0 A120 120 0 0 1 60.0 103.9 Z" fill="#111"/><path d="M0 0 L-60.0 103.9 A120 120 0 0 1 -120.0 0.0 Z" fill="#111"/><circle r="40" fill="#FFC72C"/><circle r="26" fill="#111"/></g></svg></div><div id="ph3-r0" class="row" style="top:230px"><svg width="100" height="110" viewBox="0 0 100 110"><path d="M10 100 L70 20 M30 100 L80 30" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="82" cy="22" r="10" fill="#FFC72C"/></svg><div><div class="h">Tongs, at arm's length</div><div class="sub">Distance cuts the dose</div></div></div><div id="ph3-r1" class="row" style="top:450px"><svg width="100" height="110" viewBox="0 0 100 110"><circle cx="50" cy="58" r="38" fill="none" stroke="#fff" stroke-width="8"/><path d="M50 58 V34 M50 58 L66 66" stroke="#FFC72C" stroke-width="7" stroke-linecap="round"/><rect x="42" y="8" width="16" height="10" fill="#fff"/></svg><div><div class="h">Shortest time possible</div><div class="sub">Out, use, straight back</div></div></div><div id="ph3-r2" class="row" style="top:670px"><svg width="100" height="110" viewBox="0 0 100 110"><rect x="18" y="50" width="64" height="50" rx="8" fill="#fff"/><path d="M32 50 V36 a18 18 0 0 1 36 0 V50" fill="none" stroke="#fff" stroke-width="8"/><circle cx="50" cy="74" r="7" fill="#0B2545"/></svg><div><div class="h">Sign back in, lock away</div><div class="sub">Logged and secure</div></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+P("#ph3-t",0.1,{s:0.7});tl.fromTo("#ph3-tr",{rotation:0},{rotation:90,duration:8.96,ease:"none",transformOrigin:"50% 50%"},0);
+R("#ph3-r0",0.5,{x:60,y:0});R("#ph3-r1",4.422,{x:60,y:0});R("#ph3-r2",6.205,{x:60,y:0});
+tl.set({}, {}, 8.91);
+window.__timelines["phys3"] = tl;
+</script>
+</template>

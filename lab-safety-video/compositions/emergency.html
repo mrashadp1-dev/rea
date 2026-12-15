@@ -1,0 +1,41 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#F5F7FA; background:#1B0E10; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#F2A1A3; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#E5383B; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#E6B4B6; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#2E1518; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#E5383B; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+#root .pulse{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%, rgba(229,56,59,.35), transparent 60%);}
+#root .num{font-family:'Montserrat';font-weight:800;font-size:170px;line-height:1;color:#F5F7FA;font-variant-numeric:tabular-nums;}</style>
+<div id="root" data-composition-id="emergency" data-width="1920" data-height="1080">
+<div class="pulse" id="e-pulse"></div><div class="chip"><span class="dot"></span>In an emergency</div>
+<div id="e-h" class="h abs" style="left:150px;top:150px;font-size:110px">Act <span style="color:#E5383B">fast.</span></div>
+<div id="e-a" class="col" style="left:150px;top:360px;width:500px;gap:22px"><svg width="200" height="170" viewBox="0 0 200 170"><path d="M20 85 Q100 10 180 85 Q100 160 20 85 Z" fill="none" stroke="#fff" stroke-width="8"/><circle cx="100" cy="85" r="28" fill="#3FA7F5"/><path d="M70 20 q-6 -14 0 -18 M100 14 q-6 -10 0 -14 M130 20 q6 -14 0 -18" stroke="#3FA7F5" stroke-width="6" fill="none"/></svg><div><span id="e-n" class="num">0</span><span class="h" style="font-size:56px"> min+</span></div><div class="cap">Eyewash: rinse for at least 15 minutes</div></div>
+<div id="e-b" class="col" style="left:710px;top:360px;width:500px;gap:22px"><svg width="200" height="190" viewBox="0 0 200 190"><path d="M100 10 v40 M60 50 h80 l-12 20 h-56 z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path class="drop" d="M70 90 v24" stroke="#3FA7F5" stroke-width="7" stroke-linecap="round"/><path class="drop" d="M90 90 v24" stroke="#3FA7F5" stroke-width="7" stroke-linecap="round"/><path class="drop" d="M110 90 v24" stroke="#3FA7F5" stroke-width="7" stroke-linecap="round"/><path class="drop" d="M130 90 v24" stroke="#3FA7F5" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="150" r="22" fill="#D9A47E"/></svg><div class="cap">Safety shower for large spills on skin or clothing</div></div>
+<div id="e-c" class="col" style="left:1270px;top:360px;width:500px;gap:22px"><svg width="320" height="190" viewBox="0 0 320 190"><circle cx="60" cy="80" r="46" fill="none" stroke="#fff" stroke-width="8"/><path d="M60 34 v92" stroke="#FFC72C" stroke-width="10"/>
+<circle cx="170" cy="80" r="46" fill="none" stroke="#fff" stroke-width="8"/><path d="M170 50 v30" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M152 60 a26 26 0 1 0 36 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<rect x="234" y="34" width="80" height="92" rx="12" fill="#fff"/><path d="M274 56 v48 M250 80 h48" stroke="#2FBF71" stroke-width="14"/></svg><div class="cap">Gas &amp; power cut-offs — then call for first aid</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+tl.fromTo("#e-pulse",{opacity:0.3},{opacity:1,duration:0.8,yoyo:true,repeat:17,ease:"sine.inOut"},0);
+R("#e-h",0.5,{y:0});tl.fromTo("#e-h",{scale:1.25},{scale:1,duration:0.5,ease:"power3.out",transformOrigin:"0% 50%"},0.5);
+R("#e-a",2.682);const cnt={v:0};tl.fromTo(cnt,{v:0},{v:15,duration:1.8,ease:"power2.out",onUpdate:()=>{document.querySelector("#e-n").textContent=Math.round(cnt.v);}},3.082);
+R("#e-b",5.572);tl.fromTo("#e-b .drop",{y:-10,opacity:0},{y:20,opacity:1,duration:0.5,stagger:0.1,repeat:5,ease:"none"},5.872);
+R("#e-c",9.331);
+tl.set({}, {}, 13.72);
+window.__timelines["emergency"] = tl;
+</script>
+</template>

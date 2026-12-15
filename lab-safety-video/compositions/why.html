@@ -1,0 +1,36 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#F5F7FA; background:#0F1B2D; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#9FB0C6; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#FFC72C; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#9FB0C6; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#172A45; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#FFC72C; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+#root .node{position:absolute;top:560px;width:360px;display:flex;flex-direction:column;align-items:center;gap:22px;}
+#root .node .c{width:120px;height:120px;border-radius:50%;background:#FFC72C;color:#0F1B2D;font-family:'Montserrat';font-weight:800;font-size:56px;display:flex;align-items:center;justify-content:center;}
+#root .node .l{font-family:'Montserrat';font-weight:800;font-size:44px;letter-spacing:0.08em;}</style>
+<div id="root" data-composition-id="why" data-width="1920" data-height="1080">
+<div class="chip"><span class="dot"></span>Why it matters</div>
+<div id="w-h" class="h abs" style="left:150px;right:150px;top:230px;font-size:96px">Most lab accidents are <span style="color:#FFC72C">preventable.</span></div>
+<div id="w-line" class="abs" style="left:360px;top:616px;width:1200px;height:8px;background:#FFC72C;opacity:.5"></div><div id="w-n0" class="node" style="left:180px"><div class="c">1</div><div class="l">BEFORE</div><div class="sub">Plan &amp; prepare</div></div><div id="w-n1" class="node" style="left:780px"><div class="c">2</div><div class="l">DURING</div><div class="sub">Supervise &amp; model</div></div><div id="w-n2" class="node" style="left:1380px"><div class="c">3</div><div class="l">AFTER</div><div class="sub">Clean up &amp; record</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+R("#w-h",0.5);
+tl.fromTo("#w-line",{scaleX:0},{scaleX:1,duration:3.66,ease:"none",transformOrigin:"0% 50%"},2.737);
+P("#w-n0",2.737);P("#w-n1",4.793);P("#w-n2",5.896);
+tl.set({}, {}, 7.94);
+window.__timelines["why"] = tl;
+</script>
+</template>

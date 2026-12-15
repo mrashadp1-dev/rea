@@ -1,0 +1,49 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#F5F7FA; background:#0F1B2D; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#9FB0C6; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#FFC72C; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#9FB0C6; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#172A45; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#FFC72C; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+</style>
+<div id="root" data-composition-id="ppe" data-width="1920" data-height="1080">
+<div class="chip"><span class="dot"></span>Dress for the lab</div>
+<div id="p-h" class="h abs" style="left:150px;top:150px;font-size:80px">Every lab, <span style="color:#FFC72C">every time.</span></div>
+<svg class="abs" style="left:660px;top:170px" width="600" height="860" viewBox="660 170 600 860">
+<path d="M860 420 Q960 395 1060 420 L1090 640 L1060 640 L1050 480 L1050 770 L870 770 L870 480 L860 640 L830 640 Z" fill="#33496B"/>
+<rect x="895" y="770" width="55" height="180" fill="#33496B"/><rect x="970" y="770" width="55" height="180" fill="#33496B"/>
+<circle cx="960" cy="320" r="72" fill="#D9A47E"/><path d="M888 315 Q890 240 960 240 Q1030 240 1032 315 Q1010 275 960 272 Q910 275 888 315 Z" fill="#3B2A20"/>
+<g id="p-hair" style="opacity:0"><circle cx="1040" cy="282" r="30" fill="#3B2A20"/><rect x="1016" y="300" width="22" height="16" rx="5" fill="#FFC72C" transform="rotate(-35 1027 308)"/></g>
+<g id="p-coat" style="opacity:0"><path d="M860 420 Q960 395 1060 420 L1090 640 L1060 640 L1050 480 L1050 800 L870 800 L870 480 L860 640 L830 640 Z" fill="#F5F7FA"/><path d="M960 420 L960 800 M930 420 L960 500 L990 420" stroke="#9FB0C6" stroke-width="5" fill="none"/></g>
+<g id="p-gog" style="opacity:0"><rect x="896" y="296" width="128" height="46" rx="20" fill="#3FA7F5" fill-opacity="0.55" stroke="#FFC72C" stroke-width="7"/><path d="M896 318 L888 318 M1024 318 L1032 318" stroke="#FFC72C" stroke-width="7"/></g>
+<g id="p-shoe" style="opacity:0"><rect x="880" y="945" width="85" height="40" rx="14" fill="#3FA7F5"/><rect x="960" y="945" width="85" height="40" rx="14" fill="#3FA7F5"/></g>
+</svg>
+<div id="p-l0" class="abs" style="left:150px;top:300px;width:520px;text-align:right"><div class="cap" style="font-size:44px">Goggles <b>over the eyes</b> — not on the forehead</div></div><svg id="p-ln0" class="abs" style="left:0;top:0" width="1920" height="1080"><path d="M690 322 L900 322" stroke="#FFC72C" stroke-width="4" stroke-dasharray="210" stroke-dashoffset="210"/><circle cx="900" cy="322" r="8" fill="#FFC72C"/></svg>
+<div id="p-l1" class="abs" style="left:150px;top:560px;width:520px;text-align:right"><div class="cap" style="font-size:44px">Lab coat or apron</div></div><svg id="p-ln1" class="abs" style="left:0;top:0" width="1920" height="1080"><path d="M690 590 L850 590" stroke="#FFC72C" stroke-width="4" stroke-dasharray="160" stroke-dashoffset="160"/><circle cx="850" cy="590" r="8" fill="#FFC72C"/></svg>
+<div id="p-l2" class="abs" style="left:1280px;top:250px;width:500px;text-align:left"><div class="cap" style="font-size:44px">Long hair tied back</div></div><svg id="p-ln2" class="abs" style="left:0;top:0" width="1920" height="1080"><path d="M1250 282 L1070 282" stroke="#FFC72C" stroke-width="4" stroke-dasharray="180" stroke-dashoffset="180"/><circle cx="1070" cy="282" r="8" fill="#FFC72C"/></svg>
+<div id="p-l3" class="abs" style="left:1280px;top:930px;width:500px;text-align:left"><div class="cap" style="font-size:44px">Closed shoes</div></div><svg id="p-ln3" class="abs" style="left:0;top:0" width="1920" height="1080"><path d="M1250 965 L1045 965" stroke="#FFC72C" stroke-width="4" stroke-dasharray="205" stroke-dashoffset="205"/><circle cx="1045" cy="965" r="8" fill="#FFC72C"/></svg>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+R("#p-h",0.5);
+P("#p-gog",2.381,{s:1.4});R("#p-l0",2.381,{x:-30,y:0});D("#p-ln0 path",2.381);
+tl.fromTo("#p-coat",{opacity:0},{opacity:1,duration:0.5},4.827);R("#p-l1",4.827,{x:-30,y:0});D("#p-ln1 path",4.827);
+P("#p-hair",6.51,{s:1.4});R("#p-l2",6.51,{x:30,y:0});D("#p-ln2 path",6.51);
+P("#p-shoe",8.014,{s:1.3});R("#p-l3",8.014,{x:30,y:0});D("#p-ln3 path",8.014);
+tl.set(["#p-ln0","#p-ln1","#p-ln2","#p-ln3"],{opacity:1},0);
+tl.set({}, {}, 9.97);
+window.__timelines["ppe"] = tl;
+</script>
+</template>

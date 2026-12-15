@@ -1,0 +1,34 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#F5F7FA; background:#0F1B2D; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#9FB0C6; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#FFC72C; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#9FB0C6; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#172A45; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#FFC72C; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+#root .card{width:780px;height:250px;}
+#root .card .cap{font-size:42px;}
+#root .card.hl{background:#FFC72C;color:#0F1B2D;}
+#root .ic{position:relative;width:130px;height:130px;flex:none;}
+#root .ic .no{position:absolute;left:-10px;top:-10px;}</style>
+<div id="root" data-composition-id="conduct" data-width="1920" data-height="1080">
+<div class="chip"><span class="dot"></span>Conduct</div><div id="conduct-h" class="h abs" style="left:150px;top:150px;font-size:84px">Lab conduct</div><div id="conduct-c0" class="card" style="left:150px;top:300px"><div class="ic"><svg width="130" height="130" viewBox="0 0 120 120"><path d="M30 30 h50 l-6 60 h-38 z" fill="none" stroke="#fff" stroke-width="7"/><path d="M80 44 q18 0 18 16 q0 16 -20 16" fill="none" stroke="#fff" stroke-width="7"/></svg><svg class="no" width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#E5383B" stroke-width="9"/><path d="M21 21 L79 79" stroke="#E5383B" stroke-width="9"/></svg></div><div class="cap">No food or drink</div></div><div id="conduct-c1" class="card" style="left:990px;top:300px"><div class="ic"><svg width="130" height="130" viewBox="0 0 120 120"><rect x="26" y="36" width="58" height="62" rx="12" fill="none" stroke="#fff" stroke-width="7"/><path d="M40 36 q15 -24 30 0" fill="none" stroke="#fff" stroke-width="7"/><path d="M36 66 h38" stroke="#fff" stroke-width="6"/></svg></div><div class="cap">Bags off the floor,<br>aisles clear</div></div><div id="conduct-c2" class="card" style="left:150px;top:600px"><div class="ic"><svg width="130" height="130" viewBox="0 0 120 120"><circle cx="60" cy="26" r="11" fill="#fff"/><path d="M56 40 L48 70 L30 90 M48 70 L70 88 M56 44 L80 58 M54 46 L32 56" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/></svg><svg class="no" width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#E5383B" stroke-width="9"/><path d="M21 21 L79 79" stroke="#E5383B" stroke-width="9"/></svg></div><div class="cap">No running,<br>no horseplay</div></div><div id="conduct-c3" class="card hl" style="left:990px;top:600px"><div class="ic"><svg width="130" height="130" viewBox="0 0 120 120"><path d="M22 50 L70 26 V94 L22 70 Z" fill="none" stroke="#0F1B2D" stroke-width="7" stroke-linejoin="round"/><path d="M80 44 q10 16 0 32 M88 34 q20 26 0 52" fill="none" stroke="#0F1B2D" stroke-width="6"/></svg></div><div class="cap">Report <b>every</b> spill, breakage<br>or injury — however small</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+R("#conduct-h",0.1);R("#conduct-c0",0.5);R("#conduct-c1",1.911);R("#conduct-c2",3.985);R("#conduct-c3",5.866);P("#conduct-c3 .ic",6.066);
+tl.set({}, {}, 10.37);
+window.__timelines["conduct"] = tl;
+</script>
+</template>

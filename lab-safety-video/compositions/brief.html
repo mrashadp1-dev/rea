@@ -1,0 +1,44 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#F5F7FA; background:#0F1B2D; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#9FB0C6; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#FFC72C; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#9FB0C6; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#172A45; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#FFC72C; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+</style>
+<div id="root" data-composition-id="brief" data-width="1920" data-height="1080">
+<div class="chip"><span class="dot"></span>Brief the class</div>
+<div id="b-h" class="h abs" style="left:150px;top:200px;width:600px;font-size:96px">Brief your <span style="color:#FFC72C">students.</span></div>
+<div id="b-sub" class="abs sub" style="left:150px;top:440px;width:580px">Walk them through the room before anyone touches equipment.</div>
+<div id="b-call" class="abs" style="left:150px;top:640px;width:580px;padding:34px;border-radius:24px;background:#FFC72C;color:#0F1B2D;font-family:'Montserrat';font-weight:800;font-size:40px;line-height:1.2">…and exactly what to do if something goes wrong.</div>
+<div id="b-plan"><svg class="abs" style="left:800px;top:190px" width="980" height="760" viewBox="0 0 980 760">
+<rect x="20" y="20" width="940" height="720" rx="18" fill="#132339" stroke="#5B7396" stroke-width="8"/>
+<rect x="60" y="732" width="150" height="16" fill="#132339"/>
+<rect x="200" y="40" width="620" height="70" rx="10" fill="#22385A"/><text x="510" y="86" text-anchor="middle" font-family="Inter" font-size="28" fill="#9FB0C6">TEACHER BENCH</text>
+<rect x="200" y="190" width="260" height="90" rx="10" fill="#2B4266"/><rect x="560" y="190" width="260" height="90" rx="10" fill="#2B4266"/><rect x="200" y="360" width="260" height="90" rx="10" fill="#2B4266"/><rect x="560" y="360" width="260" height="90" rx="10" fill="#2B4266"/><rect x="200" y="530" width="260" height="90" rx="10" fill="#2B4266"/><rect x="560" y="530" width="260" height="90" rx="10" fill="#2B4266"/>
+<g id="b-m0"><circle cx="135" cy="700" r="30" fill="#2FBF71"/><circle cx="135" cy="700" r="12" fill="#fff"/><rect x="230" y="600" width="116" height="58" rx="14" fill="#2FBF71"/><text x="250" y="640" font-family="Montserrat" font-weight="800" font-size="30" fill="#0F1B2D">EXIT</text></g>
+<g id="b-m1"><circle cx="920" cy="330" r="30" fill="#3FA7F5"/><circle cx="920" cy="330" r="12" fill="#fff"/><rect x="620" y="250" width="173" height="58" rx="14" fill="#3FA7F5"/><text x="640" y="290" font-family="Montserrat" font-weight="800" font-size="30" fill="#0F1B2D">EYEWASH</text></g>
+<g id="b-m2"><circle cx="70" cy="150" r="30" fill="#FF7A3D"/><circle cx="70" cy="150" r="12" fill="#fff"/><rect x="112" y="121" width="268" height="58" rx="14" fill="#FF7A3D"/><text x="132" y="161" font-family="Montserrat" font-weight="800" font-size="30" fill="#0F1B2D">FIRE BLANKET</text></g>
+<g id="b-m3"><circle cx="920" cy="640" r="30" fill="#E5383B"/><circle cx="920" cy="640" r="12" fill="#fff"/><rect x="600" y="560" width="268" height="58" rx="14" fill="#E5383B"/><text x="620" y="600" font-family="Montserrat" font-weight="800" font-size="30" fill="#0F1B2D">EXTINGUISHER</text></g>
+</svg></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+R("#b-h",0.5);R("#b-sub",0.9);R("#b-plan",0.2,{y:0,x:80});
+P("#b-m0",2.062);P("#b-m1",3.504);P("#b-m2",4.516);P("#b-m3",5.116);R("#b-call",6.608);
+tl.set({}, {}, 10.03);
+window.__timelines["brief"] = tl;
+</script>
+</template>

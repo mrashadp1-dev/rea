@@ -1,0 +1,43 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; color:#F5F7FA; background:#0B2545; }
+#root .abs { position:absolute; }
+#root .h { font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+#root .chip { position:absolute; left:150px; top:96px; display:flex; align-items:center; gap:16px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:#A9C7E8; }
+#root .chip .dot { width:18px; height:18px; border-radius:50%; background:#3FA7F5; }
+#root .cap { font-size:38px; line-height:1.25; font-weight:600; }
+#root .sub { font-size:30px; line-height:1.3; color:#A9C7E8; font-weight:400; }
+#root .card { position:absolute; border-radius:28px; background:#123563; padding:40px; display:flex; gap:36px; align-items:center; }
+#root .col { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+#root .wipe { position:absolute; inset:0; background:#3FA7F5; z-index:50; }
+#root .bigtitle { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; z-index:40; }
+#root .bp{position:absolute;inset:0;background-image:linear-gradient(rgba(169,199,232,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(169,199,232,.08) 2px,transparent 2px);background-size:60px 60px;}</style>
+<div id="root" data-composition-id="phys2" data-width="1920" data-height="1080">
+<div class="bp"></div><div class="chip"><span class="dot"></span>Physics</div>
+<div id="ph2-a" class="abs" style="left:150px;top:200px;width:780px"><svg width="760" height="420" viewBox="0 0 760 420"><circle cx="640" cy="110" r="44" fill="#D9A47E"/><rect x="610" y="160" width="60" height="200" rx="20" fill="#33496B"/>
+<path d="M20 110 H580" stroke="#fff" stroke-width="4" stroke-dasharray="14 12" opacity="0.6"/><text x="20" y="52" font-family="Inter" font-size="28" fill="#A9C7E8">eye level</text>
+<path d="M160 90 L540 130 M160 130 L540 90" stroke="#E5383B" stroke-width="7" opacity="0.9"/>
+<rect x="40" y="300" width="120" height="50" rx="8" fill="#9FB0C6"/><rect x="0" y="350" width="560" height="16" fill="#5c6b80"/>
+<path id="ph2-beam" d="M160 325 H520" stroke="#E5383B" stroke-width="8" stroke-dasharray="360" stroke-dashoffset="360"/><rect x="520" y="290" width="18" height="60" fill="#fff"/></svg><div class="cap" style="margin-top:30px">Lasers: <b>never</b> at eye level, never pointed at anyone</div></div>
+<div id="ph2-b" class="abs" style="left:1000px;top:200px;width:780px"><svg width="760" height="420" viewBox="0 0 760 420"><rect id="ph2-zone" style="opacity:0" x="300" y="80" width="440" height="300" rx="16" fill="#FFC72C" fill-opacity="0.12" stroke="#FFC72C" stroke-width="5" stroke-dasharray="16 12"/>
+<path id="ph2-arc" d="M60 360 Q380 -60 700 360" fill="none" stroke="#A9C7E8" stroke-width="5" stroke-dasharray="900" stroke-dashoffset="900"/>
+<rect x="30" y="340" width="80" height="40" rx="6" fill="#9FB0C6"/><g id="ph2-ball"><circle cx="60" cy="350" r="22" fill="#FF7A3D"/></g>
+<g id="ph2-gog" style="opacity:0" transform="translate(470 180)"><rect x="0" y="0" width="160" height="60" rx="26" fill="#3FA7F5" fill-opacity="0.5" stroke="#FFC72C" stroke-width="8"/><path d="M80 0 v60" stroke="#FFC72C" stroke-width="6"/></g></svg><div id="ph2-bc" class="cap" style="margin-top:30px">Moving masses, springs &amp; projectiles</div><div id="ph2-bc2" class="cap" style="opacity:0;color:#FFC72C">→ eye protection + a clear zone</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const R=(s,t,o={})=>tl.fromTo(s,{opacity:0,y:o.y??36,x:o.x??0},{opacity:1,y:0,x:0,duration:o.d??0.55,ease:"power3.out"},t);
+const P=(s,t,o={})=>tl.fromTo(s,{opacity:0,scale:o.s??0.5},{opacity:1,scale:1,duration:o.d??0.55,ease:"back.out(1.8)",transformOrigin:"50% 50%"},t);
+const D=(s,t,d=0.6)=>tl.fromTo(s,{strokeDashoffset:(i,el)=>el.getAttribute('stroke-dasharray')},{strokeDashoffset:0,duration:d,ease:"power2.inOut"},t);
+const OUT=(s,t,d=0.35)=>tl.to(s,{opacity:0,duration:d,ease:"power2.in"},t);
+
+R("#ph2-a",0.5);D("#ph2-beam",1.1,0.5);
+R("#ph2-b",4.208,{x:40,y:0});D("#ph2-arc",4.508,1.2);
+tl.fromTo("#ph2-ball",{x:0},{x:640,duration:1.6,ease:"none"},4.708);
+tl.fromTo("#ph2-ball",{y:0},{y:-215,duration:0.8,ease:"power2.out"},4.708);tl.to("#ph2-ball",{y:0,duration:0.8,ease:"power2.in"},5.508);
+tl.fromTo("#ph2-zone",{opacity:0},{opacity:1,duration:0.5},6.866);P("#ph2-gog",7.1659999999999995);R("#ph2-bc2",6.866);
+tl.set({}, {}, 9.85);
+window.__timelines["phys2"] = tl;
+</script>
+</template>

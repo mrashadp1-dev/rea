@@ -1,0 +1,9 @@
+# Generated media and caches (regenerate with tts.py / gen.py / render)
+renders/
+.hyperframes/
+assets/vo/
+assets/sfx/
+assets/music.wav
+assets/gsap.min.js
+__pycache__/
+total.json
