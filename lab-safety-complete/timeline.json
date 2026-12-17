@@ -50,8 +50,8 @@
  {
   "id": "g2",
   "sec": "glp",
-  "ref": 197488,
-  "src": 2,
+  "ref": "ag_students",
+  "src": 0.0,
   "start": 28.2,
   "dur": 6.733333333333333,
   "vo": 28.65,
@@ -350,7 +350,7 @@
  {
   "id": "e1",
   "sec": "emer",
-  "ref": "p_eyewash",
+  "ref": "ag_eyewash",
   "src": 0.0,
   "start": 216.833,
   "dur": 9.266666666666667,
@@ -362,8 +362,8 @@
  {
   "id": "e2",
   "sec": "emer",
-  "ref": 34818,
-  "src": 2,
+  "ref": "ag_shower",
+  "src": 0.0,
   "start": 226.1,
   "dur": 10.633333333333333,
   "vo": 226.55,
