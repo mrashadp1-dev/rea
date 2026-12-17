@@ -5,7 +5,7 @@ vo=json.load(open('vo.json'))
 FPS=30; LEAD=0.45; TAIL=0.75
 CLIPDUR={}
 def cdur(ref):
-    if isinstance(ref,str): return 999.0
+    if isinstance(ref,str) and not ref.startswith('ag_'): return 999.0
     if ref not in CLIPDUR:
         CLIPDUR[ref]=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'assets/clips/{ref}.mp4']))
     return CLIPDUR[ref]
@@ -26,7 +26,7 @@ for i,s in enumerate(tl):
     if isinstance(r,str) and r.startswith('illus'):
         inp+=['-f','lavfi','-t',str(D+0.1),'-i','color=c=0x0b1118:s=1920x1080:r=30']
         fc.append(f"[{i}:v]setsar=1,trim=duration={D},setpts=PTS-STARTPTS[v{i}]")
-    elif isinstance(r,str):
+    elif isinstance(r,str) and not r.startswith('ag_'):
         inp+=['-loop','1','-framerate',str(FPS),'-t',str(D+0.1),'-i',f"assets/clips/{r}.jpg"]
         w,h=map(int,subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=width,height','-of','csv=p=0',f"assets/clips/{r}.jpg"]).decode().split(','))
         if h>w:  # portrait: blurred fill + slow push-in on the sharp photo

@@ -36,12 +36,12 @@ SHOTS = [
  ("h7","chem",3612,14,"Flammable liquids","Keep well away from naked flames · use a water bath or hot plate",
   "Keep flammable liquids well away from naked flames. Heat them with a water bath or hot plate instead."),
 
- ("f0","chem","illus_fume",0,"Fume cupboard","Check the airflow · sash at the marked height · work 15 cm inside · keep it clear",
+ ("f0","chem","ag_fume",0,"Fume cupboard","Check the airflow · sash at the marked height · work 15 cm inside · keep it clear",
   "Use the fume cupboard for anything volatile or toxic. Check the airflow indicator, keep the sash at the marked height, work at least fifteen centimetres inside, and never put your head in."),
 
  ("s0","spill",342462,1,"PART 3","Spill response",
   "Part three. Spill response."),
- ("s1","spill",38351,1,"The spill kit","Absorbent pads · neutralisers · gloves · goggles · scoop · bags · warning sign",
+ ("s1","spill","ag_spillkit",0,"The spill kit","Absorbent pads · neutralisers · gloves · goggles · scoop · bags · warning sign",
   "Know where the spill kit is, and what is in it. Absorbent pads, neutralisers for acids and alkalis, gloves, goggles, a scoop, bags, and a warning sign."),
  ("s2","spill",216230,9,"Step 1 · Assess","What is it? How much? Is anyone contaminated?",
   "First, stop and assess. What is it, how much is there, and is anyone contaminated?"),
@@ -49,7 +49,7 @@ SHOTS = [
   "Alert everyone nearby and keep students back. If it is flammable, remove ignition sources."),
  ("s4","spill","p_UJHANmlaHwc",0,"Step 3 · Protect","Goggles and gloves before you approach",
   "Put on goggles and gloves before you approach."),
- ("s5","spill","illus_spill",0,"Step 4 · Contain","Absorbent from the spill kit · outside in · neutralise acids and alkalis",
+ ("s5","spill","ag_pads",0,"Step 4 · Contain","Absorbent from the spill kit · outside in · neutralise acids and alkalis",
   "Contain the spill from the outside in with absorbent pads. Neutralise acids and alkalis with the correct agent."),
  ("s6","spill",46283,0,"Step 5 · Collect and report","Seal and label as hazardous waste · restock the kit · report it",
   "Collect the residue into a sealed, labelled bag. Clean the area, restock the kit, and report the incident."),

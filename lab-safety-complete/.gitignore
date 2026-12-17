@@ -6,3 +6,6 @@ assets/broll.mp4
 assets/music.wav
 assets/gsap.min.js
 __pycache__/
+agnes/jobs.json
+agnes/*.log
+agnes/submit.done
