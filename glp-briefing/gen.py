@@ -13,11 +13,10 @@ for i,s in enumerate(tl):
     a=f'data-start="{st}" data-duration="{d}" data-track-index="{2+i%2}"'
     if sid=='o1':
         els.append(f'''<div id="ov-{sid}" class="clip card" {a}><div class="dim" id="dim-{sid}" style="opacity:0"></div>
-<div class="tc"><div class="kick" id="k-{sid}" style="color:{c}">SCIENCE DEPARTMENT · STAFF BRIEFING</div>
-<h1 id="h-{sid}">Chemistry Laboratory Safety</h1><div class="rule" id="r-{sid}" style="background:{c}"></div>
+<div class="tc"><h1 id="h-{sid}">Chemistry Laboratory Safety</h1><div class="rule" id="r-{sid}" style="background:{c}"></div>
 <div class="sub" id="b-{sid}">Good laboratory practice &nbsp;·&nbsp; Spill response &nbsp;·&nbsp; Emergency procedures</div></div></div>''')
         js.append(f'tl.fromTo("#dim-{sid}",{{opacity:0}},{{opacity:1,duration:0.6}},{st});'
-                  f'tl.fromTo(["#k-{sid}","#h-{sid}","#b-{sid}"],{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.8,stagger:0.25,ease:"power3.out"}},{st+0.3});'
+                  f'tl.fromTo(["#h-{sid}","#b-{sid}"],{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.8,stagger:0.25,ease:"power3.out"}},{st+0.3});'
                   f'tl.fromTo("#r-{sid}",{{scaleX:0}},{{scaleX:1,duration:0.8,ease:"power3.inOut"}},{st+0.6});'
                   f'tl.to("#ov-{sid} .tc",{{opacity:0,duration:0.5}},{st+d-0.5});')
     elif s['label'].startswith('PART'):
@@ -41,6 +40,30 @@ for i,s in enumerate(tl):
     elif sid=='o2':
         pass
     else:
+        if s['ref']=='illus_spill':
+            import math
+            cx,cy=960,440
+            pads=[]
+            ring=[(math.cos(a)*300,math.sin(a)*170) for a in [k*2*math.pi/10 for k in range(10)]]
+            inner=[(-120,-45),(0,-45),(120,-45),(-120,45),(0,45),(120,45)]
+            for j,(dx,dy) in enumerate(ring+inner):
+                pads.append(f'<rect class="pad" id="pd-{sid}-{j}" x="{cx+dx-55:.0f}" y="{cy+dy-40:.0f}" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/>')
+            els.append(f'''<div id="il-{sid}" class="clip illus" {a}><svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <rect x="240" y="150" width="1440" height="600" rx="26" fill="#2b3640"/><rect x="240" y="150" width="1440" height="600" rx="26" fill="none" stroke="#3d4b57" stroke-width="4"/>
+    <g id="sp-{sid}"><path d="M{cx-330},{cy} C{cx-340},{cy-150} {cx-120},{cy-210} {cx+40},{cy-185} C{cx+230},{cy-205} {cx+350},{cy-110} {cx+335},{cy+10} C{cx+360},{cy+140} {cx+170},{cy+205} {cx-10},{cy+185} C{cx-190},{cy+210} {cx-320},{cy+130} {cx-330},{cy} Z" fill="#c8452f" opacity="0.92"/>
+    <ellipse cx="{cx-90}" cy="{cy-70}" rx="90" ry="26" fill="#e9785f" opacity="0.5"/></g>
+    {''.join(pads)}
+    <text id="st1-{sid}" x="300" y="215" fill="{c}" font-family="Inter" font-weight="800" font-size="34" letter-spacing="2">1 · RING THE EDGE</text>
+    <text id="st2-{sid}" x="1620" y="215" text-anchor="end" fill="{c}" font-family="Inter" font-weight="800" font-size="34" letter-spacing="2">2 · WORK INWARDS</text>
+    </svg></div>''')
+            n1=len(ring)
+            js.append(f'tl.fromTo("#il-{sid}",{{opacity:0}},{{opacity:1,duration:0.4}},{st});'
+                      f'tl.fromTo("#st1-{sid}",{{opacity:0}},{{opacity:1,duration:0.4}},{st+0.6});'
+                      + ''.join(f'tl.fromTo("#pd-{sid}-{j}",{{opacity:0,scale:1.6,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:0.35,ease:"power2.out"}},{st+0.9+j*0.28:.2f});' for j in range(n1))
+                      + f'tl.fromTo("#st2-{sid}",{{opacity:0}},{{opacity:1,duration:0.4}},{st+0.9+n1*0.28:.2f});'
+                      + ''.join(f'tl.fromTo("#pd-{sid}-{n1+j}",{{opacity:0,scale:1.6,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:0.35,ease:"power2.out"}},{st+1.4+n1*0.28+j*0.35:.2f});' for j in range(len(inner)))
+                      + f'tl.to("#sp-{sid}",{{opacity:0.25,duration:2.5}},{st+1.4+n1*0.28:.2f});'
+                      f'tl.to("#il-{sid}",{{opacity:0,duration:0.35}},{st+d-0.35});')
         lab=E(s['label']); txt=E(s['text']).replace(' · ','<span class="dot"> · </span>')
         els.append(f'''<div id="ov-{sid}" class="clip lt" {a}><div class="ltbar" id="bar-{sid}" style="background:{c}"></div>
 <div class="ltin"><div class="ltlab" id="l-{sid}" style="color:{c}">{lab}</div><div class="lttxt" id="t-{sid}">{txt}</div></div></div>''')
@@ -62,6 +85,7 @@ html,body{{margin:0;background:#000}}
 #root{{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Inter,Arial,sans-serif;color:#fff}}
 .clip{{position:absolute;inset:0}}
 #broll{{width:1920px;height:1080px;object-fit:cover}}
+.illus{{position:absolute;inset:0;width:1920px;height:1080px}}
 #grade{{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%),linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 22%,rgba(0,0,0,0) 45%)}}
 .dim{{position:absolute;inset:0;background:rgba(6,12,20,.68)}}
 .tc{{position:absolute;left:0;right:0;top:330px;text-align:center}}
