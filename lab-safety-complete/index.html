@@ -1,0 +1,231 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Chemistry Laboratory Safety</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+html,body{margin:0;background:#000}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Inter,Arial,sans-serif;color:#fff}
+.clip{position:absolute;inset:0}
+#broll{width:1920px;height:1080px;object-fit:cover}
+.illus{position:absolute;inset:0;width:1920px;height:1080px}
+#grade{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%),linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 22%,rgba(0,0,0,0) 45%)}
+.dim{position:absolute;inset:0;background:rgba(6,12,20,.68)}
+.tc{position:absolute;left:0;right:0;top:330px;text-align:center}
+.kick{font-size:30px;font-weight:600;letter-spacing:6px}
+h1{font-size:104px;font-weight:800;margin:24px 0 0;letter-spacing:-2px}
+.rule{width:180px;height:6px;margin:34px auto;transform-origin:center}
+.sub{font-size:38px;font-weight:400;color:#dfe6ee}
+.pc{position:absolute;left:160px;top:380px}
+.pc .rule{margin:26px 0;transform-origin:left}
+.pnum{font-size:40px;font-weight:800;letter-spacing:10px}
+h2{font-size:96px;font-weight:800;margin:0;letter-spacing:-1px}
+h2.end{font-size:72px;line-height:1.25}
+.fade{position:absolute;inset:0;background:#000}
+.lt{}
+.ltbar{position:absolute;left:120px;top:790px;width:8px;height:176px;transform-origin:top}
+.ltin{position:absolute;left:128px;top:790px;padding:16px 40px 20px 28px;max-width:1560px;background:linear-gradient(90deg,rgba(5,10,16,.85),rgba(5,10,16,.7) 70%,rgba(5,10,16,0))}
+.ltlab{font-size:34px;font-weight:800;letter-spacing:3px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.lttxt{font-size:44px;font-weight:600;margin-top:10px;line-height:1.3;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.dot{opacity:.55}
+.bug{inset:auto;left:120px;top:72px;font-size:28px;font-weight:600;letter-spacing:4px;display:flex;align-items:center;gap:14px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.sq{width:16px;height:16px;display:inline-block}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="294.5" data-width="1920" data-height="1080">
+<video id="broll" class="clip" data-start="0" data-duration="294.5" data-track-index="0" src="assets/broll.mp4" muted playsinline></video>
+<div id="grade" class="clip" data-start="0" data-duration="294.5" data-track-index="1"></div>
+<audio id="music" data-start="0" data-duration="294.5" data-track-index="20" data-volume="0.16" src="assets/music.wav"></audio>
+<audio id="vo-o1" data-start="0.45" data-duration="6.093" data-track-index="21" src="assets/vo/o1.wav"></audio>
+<div id="ov-o1" class="clip card" data-start="0.0" data-duration="8.3" data-track-index="2"><div class="dim" id="dim-o1" style="opacity:0"></div>
+<div class="tc"><h1 id="h-o1">Chemistry Laboratory Safety</h1><div class="rule" id="r-o1" style="background:#4FC3F7"></div>
+<div class="sub" id="b-o1">Good practice &nbsp;·&nbsp; Handling chemicals &nbsp;·&nbsp; Spills &nbsp;·&nbsp; Waste &nbsp;·&nbsp; Emergencies</div></div></div>
+<audio id="vo-o2" data-start="8.75" data-duration="3.905" data-track-index="21" src="assets/vo/o2.wav"></audio>
+<audio id="vo-g0" data-start="14.85" data-duration="2.424" data-track-index="21" src="assets/vo/g0.wav"></audio>
+<div id="ov-g0" class="clip card" data-start="14.4" data-duration="4.633333333333334" data-track-index="2"><div class="dim" id="dim-g0" style="opacity:0"></div>
+<div class="pc"><div class="pnum" id="k-g0" style="color:#2EC4B6">PART 1</div><div class="rule" id="r-g0" style="background:#2EC4B6"></div>
+<h2 id="h-g0">Good laboratory practice</h2></div></div>
+<audio id="vo-g1" data-start="19.483" data-duration="7.964" data-track-index="21" src="assets/vo/g1.wav"></audio>
+<div id="ov-g1" class="clip lt" data-start="19.033" data-duration="9.166666666666666" data-track-index="3"><div class="ltbar" id="bar-g1" style="background:#2EC4B6"></div>
+<div class="ltin"><div class="ltlab" id="l-g1" style="color:#2EC4B6">Before the practical</div><div class="lttxt" id="t-g1">Risk assessment read<span class="dot"> · </span>SDS checked<span class="dot"> · </span>trial run done</div></div></div>
+<audio id="vo-g2" data-start="28.65" data-duration="5.544" data-track-index="21" src="assets/vo/g2.wav"></audio>
+<div id="ov-g2" class="clip lt" data-start="28.2" data-duration="6.733333333333333" data-track-index="2"><div class="ltbar" id="bar-g2" style="background:#2EC4B6"></div>
+<div class="ltin"><div class="ltlab" id="l-g2" style="color:#2EC4B6">Brief the class</div><div class="lttxt" id="t-g2">Hazards<span class="dot"> · </span>what to do if something goes wrong<span class="dot"> · </span>where the exits are</div></div></div>
+<audio id="vo-g3" data-start="35.383" data-duration="6.647" data-track-index="21" src="assets/vo/g3.wav"></audio>
+<div id="ov-g3" class="clip lt" data-start="34.933" data-duration="7.833333333333333" data-track-index="3"><div class="ltbar" id="bar-g3" style="background:#2EC4B6"></div>
+<div class="ltin"><div class="ltlab" id="l-g3" style="color:#2EC4B6">Personal protective equipment</div><div class="lttxt" id="t-g3">Goggles on<span class="dot"> · </span>coat fastened<span class="dot"> · </span>hair tied back<span class="dot"> · </span>gloves matched to the chemical</div></div></div>
+<audio id="vo-g4" data-start="43.217" data-duration="6.483" data-track-index="21" src="assets/vo/g4.wav"></audio>
+<div id="ov-g4" class="clip lt" data-start="42.767" data-duration="7.666666666666667" data-track-index="2"><div class="ltbar" id="bar-g4" style="background:#2EC4B6"></div>
+<div class="ltin"><div class="ltlab" id="l-g4" style="color:#2EC4B6">Conduct and housekeeping</div><div class="lttxt" id="t-g4">No running<span class="dot"> · </span>no food or drink<span class="dot"> · </span>bags out of the aisles<span class="dot"> · </span>report every breakage</div></div></div>
+<audio id="vo-g5" data-start="50.883" data-duration="4.245" data-track-index="21" src="assets/vo/g5.wav"></audio>
+<div id="ov-g5" class="clip lt" data-start="50.433" data-duration="5.433333333333334" data-track-index="3"><div class="ltbar" id="bar-g5" style="background:#2EC4B6"></div>
+<div class="ltin"><div class="ltlab" id="l-g5" style="color:#2EC4B6">Records</div><div class="lttxt" id="t-g5">What was used<span class="dot"> · </span>what was done<span class="dot"> · </span>what went wrong</div></div></div>
+<audio id="vo-h0" data-start="56.317" data-duration="2.106" data-track-index="21" src="assets/vo/h0.wav"></audio>
+<div id="ov-h0" class="clip card" data-start="55.867" data-duration="4.3" data-track-index="2"><div class="dim" id="dim-h0" style="opacity:0"></div>
+<div class="pc"><div class="pnum" id="k-h0" style="color:#A78BFA">PART 2</div><div class="rule" id="r-h0" style="background:#A78BFA"></div>
+<h2 id="h-h0">Handling chemicals</h2></div></div>
+<audio id="vo-h1" data-start="60.617" data-duration="6.038" data-track-index="21" src="assets/vo/h1.wav"></audio>
+<div id="ov-h1" class="clip lt" data-start="60.167" data-duration="7.233333333333333" data-track-index="3"><div class="ltbar" id="bar-h1" style="background:#A78BFA"></div>
+<div class="ltin"><div class="ltlab" id="l-h1" style="color:#A78BFA">Know the hazard</div><div class="lttxt" id="t-h1">Read the pictograms and the safety data sheet before you open it</div></div></div>
+<audio id="vo-h2" data-start="67.85" data-duration="8.758" data-track-index="21" src="assets/vo/h2.wav"></audio>
+<div id="ov-h2" class="clip lt" data-start="67.4" data-duration="9.966666666666667" data-track-index="2"><div class="ltbar" id="bar-h2" style="background:#A78BFA"></div>
+<div class="ltin"><div class="ltlab" id="l-h2" style="color:#A78BFA">Labelling</div><div class="lttxt" id="t-h2">Name<span class="dot"> · </span>concentration<span class="dot"> · </span>hazard<span class="dot"> · </span>date<span class="dot"> · </span>unlabelled means unknown</div></div></div>
+<audio id="vo-h3" data-start="77.817" data-duration="5.006" data-track-index="21" src="assets/vo/h3.wav"></audio>
+<div id="ov-h3" class="clip lt" data-start="77.367" data-duration="6.2" data-track-index="3"><div class="ltbar" id="bar-h3" style="background:#A78BFA"></div>
+<div class="ltin"><div class="ltlab" id="l-h3" style="color:#A78BFA">Dispensing</div><div class="lttxt" id="t-h3">Take only what you need<span class="dot"> · </span>never pour back into the stock bottle</div></div></div>
+<audio id="vo-h4" data-start="84.017" data-duration="5.538" data-track-index="21" src="assets/vo/h4.wav"></audio>
+<div id="ov-h4" class="clip lt" data-start="83.567" data-duration="6.733333333333333" data-track-index="2"><div class="ltbar" id="bar-h4" style="background:#A78BFA"></div>
+<div class="ltin"><div class="ltlab" id="l-h4" style="color:#A78BFA">Diluting acid</div><div class="lttxt" id="t-h4">Always add acid to water<span class="dot"> · </span>slowly<span class="dot"> · </span>never water to acid</div></div></div>
+<audio id="vo-h5" data-start="90.75" data-duration="7.934" data-track-index="21" src="assets/vo/h5.wav"></audio>
+<div id="ov-h5" class="clip lt" data-start="90.3" data-duration="9.133333333333333" data-track-index="3"><div class="ltbar" id="bar-h5" style="background:#A78BFA"></div>
+<div class="ltin"><div class="ltlab" id="l-h5" style="color:#A78BFA">Mixing and smelling</div><div class="lttxt" id="t-h5">Never mix chemicals unless the method says so<span class="dot"> · </span>waft, never sniff</div></div></div>
+<audio id="vo-h6" data-start="99.883" data-duration="7.139" data-track-index="21" src="assets/vo/h6.wav"></audio>
+<div id="ov-h6" class="clip lt" data-start="99.433" data-duration="8.333333333333334" data-track-index="2"><div class="ltbar" id="bar-h6" style="background:#A78BFA"></div>
+<div class="ltin"><div class="ltlab" id="l-h6" style="color:#A78BFA">Heating</div><div class="lttxt" id="t-h6">Point test tubes away from everyone<span class="dot"> · </span>never leave a Bunsen unattended</div></div></div>
+<audio id="vo-h7" data-start="108.217" data-duration="7.241" data-track-index="21" src="assets/vo/h7.wav"></audio>
+<div id="ov-h7" class="clip lt" data-start="107.767" data-duration="8.433333333333334" data-track-index="3"><div class="ltbar" id="bar-h7" style="background:#A78BFA"></div>
+<div class="ltin"><div class="ltlab" id="l-h7" style="color:#A78BFA">Flammable liquids</div><div class="lttxt" id="t-h7">Keep well away from naked flames<span class="dot"> · </span>use a water bath or hot plate</div></div></div>
+<audio id="vo-f0" data-start="116.65" data-duration="12.193" data-track-index="21" src="assets/vo/f0.wav"></audio>
+<div id="il-f0" class="clip illus" data-start="116.2" data-duration="13.4" data-track-index="2"><svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <rect x="420" y="120" width="900" height="640" rx="18" fill="#26313b" stroke="#3d4b57" stroke-width="6"/>
+    <rect x="460" y="170" width="820" height="470" rx="8" fill="#131b23"/>
+    <rect x="620" y="100" width="500" height="40" rx="8" fill="#3d4b57"/><rect x="820" y="40" width="100" height="70" fill="#3d4b57"/>
+    <rect x="420" y="640" width="900" height="24" fill="#4a5a68"/>
+    <line x1="400" y1="470" x2="1340" y2="470" stroke="#A78BFA" stroke-width="5" stroke-dasharray="22 14"/>
+    <text x="1360" y="482" fill="#A78BFA" font-family="Inter" font-weight="800" font-size="34">MARKED HEIGHT</text>
+    <path class="air" id="ar-f0-0" d="M560,640 C560,520 600,400 700,250" fill="none" stroke="#7fd6ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="18 16" opacity="0"/><path class="air" id="ar-f0-1" d="M710,640 C710,520 750,400 760,250" fill="none" stroke="#7fd6ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="18 16" opacity="0"/><path class="air" id="ar-f0-2" d="M860,640 C860,520 900,400 820,250" fill="none" stroke="#7fd6ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="18 16" opacity="0"/><path class="air" id="ar-f0-3" d="M1010,640 C1010,520 1050,400 880,250" fill="none" stroke="#7fd6ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="18 16" opacity="0"/>
+    <g id="flask-f0"><path d="M760,640 L760,560 L730,560 L730,548 L810,548 L810,560 L780,560 L780,640 Z" fill="#9fb3c2"/><path d="M700,640 L840,640 L800,580 L740,580 Z" fill="#7fd6ff" opacity="0.7"/></g>
+    <line x1="560" y1="676" x2="1000" y2="676" stroke="#fff" stroke-width="4"/><line x1="560" y1="662" x2="560" y2="690" stroke="#fff" stroke-width="4"/><line x1="1000" y1="662" x2="1000" y2="690" stroke="#fff" stroke-width="4"/>
+    <text x="780" y="728" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="800" font-size="32">15 cm inside</text>
+    <rect id="sash-f0" x="450" y="160" width="840" height="150" rx="6" fill="#9fd8ff" fill-opacity="0.22" stroke="#cfeaff" stroke-width="5"/>
+    <g id="ind-f0"><rect x="1360" y="180" width="200" height="120" rx="14" fill="#1b2a1f" stroke="#7BD389" stroke-width="5"/><circle cx="1410" cy="240" r="22" fill="#7BD389"/><text x="1445" y="252" fill="#7BD389" font-family="Inter" font-weight="800" font-size="34">FLOW</text></g>
+    </svg></div>
+<div id="ov-f0" class="clip lt" data-start="116.2" data-duration="13.4" data-track-index="2"><div class="ltbar" id="bar-f0" style="background:#A78BFA"></div>
+<div class="ltin"><div class="ltlab" id="l-f0" style="color:#A78BFA">Fume cupboard</div><div class="lttxt" id="t-f0">Check the airflow<span class="dot"> · </span>sash at the marked height<span class="dot"> · </span>work 15 cm inside<span class="dot"> · </span>keep it clear</div></div></div>
+<audio id="vo-s0" data-start="130.05" data-duration="1.923" data-track-index="21" src="assets/vo/s0.wav"></audio>
+<div id="ov-s0" class="clip card" data-start="129.6" data-duration="4.133333333333334" data-track-index="3"><div class="dim" id="dim-s0" style="opacity:0"></div>
+<div class="pc"><div class="pnum" id="k-s0" style="color:#F5B301">PART 3</div><div class="rule" id="r-s0" style="background:#F5B301"></div>
+<h2 id="h-s0">Spill response</h2></div></div>
+<audio id="vo-s1" data-start="134.183" data-duration="10.8" data-track-index="21" src="assets/vo/s1.wav"></audio>
+<div id="ov-s1" class="clip lt" data-start="133.733" data-duration="12.0" data-track-index="2"><div class="ltbar" id="bar-s1" style="background:#F5B301"></div>
+<div class="ltin"><div class="ltlab" id="l-s1" style="color:#F5B301">The spill kit</div><div class="lttxt" id="t-s1">Absorbent pads<span class="dot"> · </span>neutralisers<span class="dot"> · </span>gloves<span class="dot"> · </span>goggles<span class="dot"> · </span>scoop<span class="dot"> · </span>bags<span class="dot"> · </span>warning sign</div></div></div>
+<audio id="vo-s2" data-start="146.183" data-duration="5.668" data-track-index="21" src="assets/vo/s2.wav"></audio>
+<div id="ov-s2" class="clip lt" data-start="145.733" data-duration="6.866666666666666" data-track-index="3"><div class="ltbar" id="bar-s2" style="background:#F5B301"></div>
+<div class="ltin"><div class="ltlab" id="l-s2" style="color:#F5B301">Step 1 · Assess</div><div class="lttxt" id="t-s2">What is it? How much? Is anyone contaminated?</div></div></div>
+<audio id="vo-s3" data-start="153.05" data-duration="6.322" data-track-index="21" src="assets/vo/s3.wav"></audio>
+<div id="ov-s3" class="clip lt" data-start="152.6" data-duration="7.533333333333333" data-track-index="2"><div class="ltbar" id="bar-s3" style="background:#F5B301"></div>
+<div class="ltin"><div class="ltlab" id="l-s3" style="color:#F5B301">Step 2 · Alert</div><div class="lttxt" id="t-s3">Warn others<span class="dot"> · </span>keep students back<span class="dot"> · </span>remove ignition sources</div></div></div>
+<audio id="vo-s4" data-start="160.583" data-duration="3.246" data-track-index="21" src="assets/vo/s4.wav"></audio>
+<div id="ov-s4" class="clip lt" data-start="160.133" data-duration="4.433333333333334" data-track-index="3"><div class="ltbar" id="bar-s4" style="background:#F5B301"></div>
+<div class="ltin"><div class="ltlab" id="l-s4" style="color:#F5B301">Step 3 · Protect</div><div class="lttxt" id="t-s4">Goggles and gloves before you approach</div></div></div>
+<audio id="vo-s5" data-start="165.017" data-duration="7.921" data-track-index="21" src="assets/vo/s5.wav"></audio>
+<div id="il-s5" class="clip illus" data-start="164.567" data-duration="9.133333333333333" data-track-index="2"><svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <rect x="240" y="150" width="1440" height="600" rx="26" fill="#2b3640"/><rect x="240" y="150" width="1440" height="600" rx="26" fill="none" stroke="#3d4b57" stroke-width="4"/>
+    <g id="sp-s5"><path d="M630,440 C620,290 840,230 1000,255 C1190,235 1310,330 1295,450 C1320,580 1130,645 950,625 C770,650 640,570 630,440 Z" fill="#c8452f" opacity="0.92"/>
+    <ellipse cx="870" cy="370" rx="90" ry="26" fill="#e9785f" opacity="0.5"/></g>
+    <rect class="pad" id="pd-s5-0" x="1205" y="400" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-1" x="1148" y="500" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-2" x="998" y="562" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-3" x="812" y="562" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-4" x="662" y="500" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-5" x="605" y="400" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-6" x="662" y="300" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-7" x="812" y="238" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-8" x="998" y="238" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-9" x="1148" y="300" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-10" x="785" y="355" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-11" x="905" y="355" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-12" x="1025" y="355" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-13" x="785" y="445" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-14" x="905" y="445" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/><rect class="pad" id="pd-s5-15" x="1025" y="445" width="110" height="80" rx="8" fill="#eef2f5" stroke="#b9c4cc" stroke-width="3"/>
+    <text id="st1-s5" x="300" y="215" fill="#F5B301" font-family="Inter" font-weight="800" font-size="34" letter-spacing="2">1 · RING THE EDGE</text>
+    <text id="st2-s5" x="1620" y="215" text-anchor="end" fill="#F5B301" font-family="Inter" font-weight="800" font-size="34" letter-spacing="2">2 · WORK INWARDS</text>
+    </svg></div>
+<div id="ov-s5" class="clip lt" data-start="164.567" data-duration="9.133333333333333" data-track-index="2"><div class="ltbar" id="bar-s5" style="background:#F5B301"></div>
+<div class="ltin"><div class="ltlab" id="l-s5" style="color:#F5B301">Step 4 · Contain</div><div class="lttxt" id="t-s5">Absorbent from the spill kit<span class="dot"> · </span>outside in<span class="dot"> · </span>neutralise acids and alkalis</div></div></div>
+<audio id="vo-s6" data-start="174.15" data-duration="7.217" data-track-index="21" src="assets/vo/s6.wav"></audio>
+<div id="ov-s6" class="clip lt" data-start="173.7" data-duration="8.433333333333334" data-track-index="3"><div class="ltbar" id="bar-s6" style="background:#F5B301"></div>
+<div class="ltin"><div class="ltlab" id="l-s6" style="color:#F5B301">Step 5 · Collect and report</div><div class="lttxt" id="t-s6">Seal and label as hazardous waste<span class="dot"> · </span>restock the kit<span class="dot"> · </span>report it</div></div></div>
+<audio id="vo-s7" data-start="182.583" data-duration="7.29" data-track-index="21" src="assets/vo/s7.wav"></audio>
+<div id="ov-s7" class="clip lt" data-start="182.133" data-duration="8.5" data-track-index="2"><div class="ltbar" id="bar-s7" style="background:#F5B301"></div>
+<div class="ltin"><div class="ltlab" id="l-s7" style="color:#F5B301">Large, toxic or unsure?</div><div class="lttxt" id="t-s7">Do not attempt it<span class="dot"> · </span>evacuate the room<span class="dot"> · </span>call for help</div></div></div>
+<audio id="vo-w0" data-start="191.083" data-duration="2.069" data-track-index="21" src="assets/vo/w0.wav"></audio>
+<div id="ov-w0" class="clip card" data-start="190.633" data-duration="4.266666666666667" data-track-index="3"><div class="dim" id="dim-w0" style="opacity:0"></div>
+<div class="pc"><div class="pnum" id="k-w0" style="color:#7BD389">PART 4</div><div class="rule" id="r-w0" style="background:#7BD389"></div>
+<h2 id="h-w0">Waste disposal</h2></div></div>
+<audio id="vo-w1" data-start="195.35" data-duration="5.615" data-track-index="21" src="assets/vo/w1.wav"></audio>
+<div id="ov-w1" class="clip lt" data-start="194.9" data-duration="6.8" data-track-index="2"><div class="ltbar" id="bar-w1" style="background:#7BD389"></div>
+<div class="ltin"><div class="ltlab" id="l-w1" style="color:#7BD389">Chemical waste</div><div class="lttxt" id="t-w1">Labelled containers<span class="dot"> · </span>one type each<span class="dot"> · </span>never mixed</div></div></div>
+<audio id="vo-w2" data-start="202.15" data-duration="9.009" data-track-index="21" src="assets/vo/w2.wav"></audio>
+<div id="ov-w2" class="clip lt" data-start="201.7" data-duration="10.2" data-track-index="3"><div class="ltbar" id="bar-w2" style="background:#7BD389"></div>
+<div class="ltin"><div class="ltlab" id="l-w2" style="color:#7BD389">Glass and the sink</div><div class="lttxt" id="t-w2">Broken glass in the glass bin<span class="dot"> · </span>sink only if the SDS allows it</div></div></div>
+<audio id="vo-e0" data-start="212.35" data-duration="2.745" data-track-index="21" src="assets/vo/e0.wav"></audio>
+<div id="ov-e0" class="clip card" data-start="211.9" data-duration="4.933333333333334" data-track-index="2"><div class="dim" id="dim-e0" style="opacity:0"></div>
+<div class="pc"><div class="pnum" id="k-e0" style="color:#FF5A5F">PART 5</div><div class="rule" id="r-e0" style="background:#FF5A5F"></div>
+<h2 id="h-e0">Emergency procedures</h2></div></div>
+<audio id="vo-e1" data-start="217.283" data-duration="8.064" data-track-index="21" src="assets/vo/e1.wav"></audio>
+<div id="ov-e1" class="clip lt" data-start="216.833" data-duration="9.266666666666667" data-track-index="3"><div class="ltbar" id="bar-e1" style="background:#FF5A5F"></div>
+<div class="ltin"><div class="ltlab" id="l-e1" style="color:#FF5A5F">Chemical in the eye</div><div class="lttxt" id="t-e1">Eyewash for at least 15 minutes<span class="dot"> · </span>eyelids held open<span class="dot"> · </span>then medical help</div></div></div>
+<audio id="vo-e2" data-start="226.55" data-duration="9.441" data-track-index="21" src="assets/vo/e2.wav"></audio>
+<div id="ov-e2" class="clip lt" data-start="226.1" data-duration="10.633333333333333" data-track-index="2"><div class="ltbar" id="bar-e2" style="background:#FF5A5F"></div>
+<div class="ltin"><div class="ltlab" id="l-e2" style="color:#FF5A5F">Chemical on the skin</div><div class="lttxt" id="t-e2">Remove contaminated clothing<span class="dot"> · </span>rinse with running water<span class="dot"> · </span>safety shower for large areas</div></div></div>
+<audio id="vo-e3" data-start="237.183" data-duration="3.442" data-track-index="21" src="assets/vo/e3.wav"></audio>
+<div id="ov-e3" class="clip lt" data-start="236.733" data-duration="4.633333333333334" data-track-index="3"><div class="ltbar" id="bar-e3" style="background:#FF5A5F"></div>
+<div class="ltin"><div class="ltlab" id="l-e3" style="color:#FF5A5F">Burns</div><div class="lttxt" id="t-e3">Cool under running water for 20 minutes</div></div></div>
+<audio id="vo-e4" data-start="241.817" data-duration="8.715" data-track-index="21" src="assets/vo/e4.wav"></audio>
+<div id="ov-e4" class="clip lt" data-start="241.367" data-duration="9.9" data-track-index="2"><div class="ltbar" id="bar-e4" style="background:#FF5A5F"></div>
+<div class="ltin"><div class="ltlab" id="l-e4" style="color:#FF5A5F">Small fire</div><div class="lttxt" id="t-e4">Gas off<span class="dot"> · </span>fire blanket<span class="dot"> · </span>correct extinguisher, only if safe</div></div></div>
+<audio id="vo-e5" data-start="251.717" data-duration="6.783" data-track-index="21" src="assets/vo/e5.wav"></audio>
+<div id="ov-e5" class="clip lt" data-start="251.267" data-duration="7.966666666666667" data-track-index="3"><div class="ltbar" id="bar-e5" style="background:#FF5A5F"></div>
+<div class="ltin"><div class="ltlab" id="l-e5" style="color:#FF5A5F">Larger fire or gas leak</div><div class="lttxt" id="t-e5">Raise the alarm<span class="dot"> · </span>nearest exit<span class="dot"> · </span>close doors behind you</div></div></div>
+<audio id="vo-e6" data-start="259.683" data-duration="6.375" data-track-index="21" src="assets/vo/e6.wav"></audio>
+<div id="ov-e6" class="clip lt" data-start="259.233" data-duration="7.566666666666666" data-track-index="2"><div class="ltbar" id="bar-e6" style="background:#FF5A5F"></div>
+<div class="ltin"><div class="ltlab" id="l-e6" style="color:#FF5A5F">Assembly point</div><div class="lttxt" id="t-e6">Take the register<span class="dot"> · </span>never re-enter until told it is safe</div></div></div>
+<audio id="vo-e7" data-start="267.25" data-duration="7.866" data-track-index="21" src="assets/vo/e7.wav"></audio>
+<div id="ov-e7" class="clip lt" data-start="266.8" data-duration="9.066666666666666" data-track-index="3"><div class="ltbar" id="bar-e7" style="background:#FF5A5F"></div>
+<div class="ltin"><div class="ltlab" id="l-e7" style="color:#FF5A5F">Know where they are</div><div class="lttxt" id="t-e7">Eyewash<span class="dot"> · </span>safety shower<span class="dot"> · </span>spill kit<span class="dot"> · </span>fire blanket<span class="dot"> · </span>extinguisher<span class="dot"> · </span>gas shut-off</div></div></div>
+<audio id="vo-a0" data-start="276.317" data-duration="8.43" data-track-index="21" src="assets/vo/a0.wav"></audio>
+<div id="ov-a0" class="clip lt" data-start="275.867" data-duration="9.633333333333333" data-track-index="2"><div class="ltbar" id="bar-a0" style="background:#4FC3F7"></div>
+<div class="ltin"><div class="ltlab" id="l-a0" style="color:#4FC3F7">After the practical</div><div class="lttxt" id="t-a0">Gas off<span class="dot"> · </span>benches wiped<span class="dot"> · </span>chemicals locked away<span class="dot"> · </span>hands washed<span class="dot"> · </span>incidents and near misses recorded</div></div></div>
+<audio id="vo-c1" data-start="285.95" data-duration="5.291" data-track-index="21" src="assets/vo/c1.wav"></audio>
+<div id="ov-c1" class="clip card" data-start="285.5" data-duration="9.0" data-track-index="3"><div class="dim" id="dim-c1" style="opacity:0"></div>
+<div class="tc"><h2 class="end" id="h-c1">Good practice prevents incidents.<br><span style="color:#4FC3F7">A practised response limits harm.</span></h2>
+<div class="rule" id="r-c1" style="background:#4FC3F7"></div><div class="sub" id="b-c1">Thank you</div></div></div>
+<div id="bug-glp" class="clip bug" data-start="19.033" data-duration="36.833" data-track-index="5"><span class="sq" style="background:#2EC4B6"></span>GOOD LABORATORY PRACTICE</div>
+<div id="bug-chem" class="clip bug" data-start="60.167" data-duration="69.433" data-track-index="5"><span class="sq" style="background:#A78BFA"></span>HANDLING CHEMICALS</div>
+<div id="bug-spill" class="clip bug" data-start="133.733" data-duration="56.9" data-track-index="5"><span class="sq" style="background:#F5B301"></span>SPILL RESPONSE</div>
+<div id="bug-waste" class="clip bug" data-start="194.9" data-duration="17.0" data-track-index="5"><span class="sq" style="background:#7BD389"></span>WASTE DISPOSAL</div>
+<div id="bug-emer" class="clip bug" data-start="216.833" data-duration="59.033" data-track-index="5"><span class="sq" style="background:#FF5A5F"></span>EMERGENCY PROCEDURES</div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#dim-o1",{opacity:0},{opacity:1,duration:0.6},0.0);tl.fromTo(["#h-o1","#b-o1"],{opacity:0,y:30},{opacity:1,y:0,duration:0.8,stagger:0.25,ease:"power3.out"},0.3);tl.fromTo("#r-o1",{scaleX:0},{scaleX:1,duration:0.8,ease:"power3.inOut"},0.6);tl.to("#ov-o1 .tc",{opacity:0,duration:0.5},7.800000000000001);
+tl.fromTo("#dim-g0",{opacity:0},{opacity:1,duration:0.5},14.4);tl.fromTo("#k-g0",{opacity:0,x:-40},{opacity:1,x:0,duration:0.6,ease:"power3.out"},14.6);tl.fromTo("#r-g0",{scaleX:0},{scaleX:1,duration:0.7,ease:"power3.inOut"},14.75);tl.fromTo("#h-g0",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},14.9);tl.to("#ov-g0 .pc",{opacity:0,duration:0.4},18.583333333333336);tl.to("#dim-g0",{opacity:0,duration:0.5},18.533333333333335);
+tl.fromTo("#bar-g1",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},19.283);tl.fromTo("#l-g1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},19.383000000000003);tl.fromTo("#t-g1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},19.533);tl.to("#ov-g1 .ltin, #bar-g1",{opacity:0,duration:0.3},27.849666666666664);
+tl.fromTo("#bar-g2",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},28.45);tl.fromTo("#l-g2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},28.55);tl.fromTo("#t-g2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},28.7);tl.to("#ov-g2 .ltin, #bar-g2",{opacity:0,duration:0.3},34.58333333333333);
+tl.fromTo("#bar-g3",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},35.183);tl.fromTo("#l-g3",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},35.283);tl.fromTo("#t-g3",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},35.433);tl.to("#ov-g3 .ltin, #bar-g3",{opacity:0,duration:0.3},42.416333333333334);
+tl.fromTo("#bar-g4",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},43.017);tl.fromTo("#l-g4",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},43.117000000000004);tl.fromTo("#t-g4",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},43.267);tl.to("#ov-g4 .ltin, #bar-g4",{opacity:0,duration:0.3},50.083666666666666);
+tl.fromTo("#bar-g5",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},50.683);tl.fromTo("#l-g5",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},50.783);tl.fromTo("#t-g5",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},50.933);tl.to("#ov-g5 .ltin, #bar-g5",{opacity:0,duration:0.3},55.51633333333333);
+tl.fromTo("#dim-h0",{opacity:0},{opacity:1,duration:0.5},55.867);tl.fromTo("#k-h0",{opacity:0,x:-40},{opacity:1,x:0,duration:0.6,ease:"power3.out"},56.067);tl.fromTo("#r-h0",{scaleX:0},{scaleX:1,duration:0.7,ease:"power3.inOut"},56.217);tl.fromTo("#h-h0",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},56.367);tl.to("#ov-h0 .pc",{opacity:0,duration:0.4},59.71699999999999);tl.to("#dim-h0",{opacity:0,duration:0.5},59.666999999999994);
+tl.fromTo("#bar-h1",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},60.417);tl.fromTo("#l-h1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},60.517);tl.fromTo("#t-h1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},60.667);tl.to("#ov-h1 .ltin, #bar-h1",{opacity:0,duration:0.3},67.05033333333334);
+tl.fromTo("#bar-h2",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},67.65);tl.fromTo("#l-h2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},67.75);tl.fromTo("#t-h2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},67.9);tl.to("#ov-h2 .ltin, #bar-h2",{opacity:0,duration:0.3},77.01666666666668);
+tl.fromTo("#bar-h3",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},77.617);tl.fromTo("#l-h3",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},77.717);tl.fromTo("#t-h3",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},77.867);tl.to("#ov-h3 .ltin, #bar-h3",{opacity:0,duration:0.3},83.21700000000001);
+tl.fromTo("#bar-h4",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},83.817);tl.fromTo("#l-h4",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},83.91699999999999);tl.fromTo("#t-h4",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},84.067);tl.to("#ov-h4 .ltin, #bar-h4",{opacity:0,duration:0.3},89.95033333333333);
+tl.fromTo("#bar-h5",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},90.55);tl.fromTo("#l-h5",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},90.64999999999999);tl.fromTo("#t-h5",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},90.8);tl.to("#ov-h5 .ltin, #bar-h5",{opacity:0,duration:0.3},99.08333333333334);
+tl.fromTo("#bar-h6",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},99.683);tl.fromTo("#l-h6",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},99.783);tl.fromTo("#t-h6",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},99.933);tl.to("#ov-h6 .ltin, #bar-h6",{opacity:0,duration:0.3},107.41633333333334);
+tl.fromTo("#bar-h7",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},108.017);tl.fromTo("#l-h7",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},108.11699999999999);tl.fromTo("#t-h7",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},108.267);tl.to("#ov-h7 .ltin, #bar-h7",{opacity:0,duration:0.3},115.85033333333334);
+tl.fromTo("#il-f0",{opacity:0},{opacity:1,duration:0.4},116.2);tl.fromTo("#ind-f0",{opacity:0,scale:0.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},117.0);tl.fromTo("#sash-f0",{y:-40},{y:160,duration:2.2,ease:"power2.inOut"},117.8);tl.fromTo("#ar-f0-0",{opacity:0,strokeDashoffset:0},{opacity:0.9,strokeDashoffset:-170,duration:3,ease:"none"},119.40);tl.fromTo("#ar-f0-1",{opacity:0,strokeDashoffset:0},{opacity:0.9,strokeDashoffset:-170,duration:3,ease:"none"},119.65);tl.fromTo("#ar-f0-2",{opacity:0,strokeDashoffset:0},{opacity:0.9,strokeDashoffset:-170,duration:3,ease:"none"},119.90);tl.fromTo("#ar-f0-3",{opacity:0,strokeDashoffset:0},{opacity:0.9,strokeDashoffset:-170,duration:3,ease:"none"},120.15);tl.to(".air",{strokeDashoffset:-600,duration:6.40,ease:"none"},122.60);tl.to("#il-f0",{opacity:0,duration:0.35},129.25);
+tl.fromTo("#bar-f0",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},116.45);tl.fromTo("#l-f0",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},116.55);tl.fromTo("#t-f0",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},116.7);tl.to("#ov-f0 .ltin, #bar-f0",{opacity:0,duration:0.3},129.25);
+tl.fromTo("#dim-s0",{opacity:0},{opacity:1,duration:0.5},129.6);tl.fromTo("#k-s0",{opacity:0,x:-40},{opacity:1,x:0,duration:0.6,ease:"power3.out"},129.79999999999998);tl.fromTo("#r-s0",{scaleX:0},{scaleX:1,duration:0.7,ease:"power3.inOut"},129.95);tl.fromTo("#h-s0",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},130.1);tl.to("#ov-s0 .pc",{opacity:0,duration:0.4},133.28333333333333);tl.to("#dim-s0",{opacity:0,duration:0.5},133.23333333333332);
+tl.fromTo("#bar-s1",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},133.983);tl.fromTo("#l-s1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},134.083);tl.fromTo("#t-s1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},134.233);tl.to("#ov-s1 .ltin, #bar-s1",{opacity:0,duration:0.3},145.383);
+tl.fromTo("#bar-s2",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},145.983);tl.fromTo("#l-s2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},146.083);tl.fromTo("#t-s2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},146.233);tl.to("#ov-s2 .ltin, #bar-s2",{opacity:0,duration:0.3},152.24966666666668);
+tl.fromTo("#bar-s3",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},152.85);tl.fromTo("#l-s3",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},152.95);tl.fromTo("#t-s3",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},153.1);tl.to("#ov-s3 .ltin, #bar-s3",{opacity:0,duration:0.3},159.78333333333333);
+tl.fromTo("#bar-s4",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},160.383);tl.fromTo("#l-s4",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},160.483);tl.fromTo("#t-s4",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},160.633);tl.to("#ov-s4 .ltin, #bar-s4",{opacity:0,duration:0.3},164.21633333333335);
+tl.fromTo("#il-s5",{opacity:0},{opacity:1,duration:0.4},164.567);tl.fromTo("#st1-s5",{opacity:0},{opacity:1,duration:0.4},165.167);tl.fromTo("#pd-s5-0",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},165.47);tl.fromTo("#pd-s5-1",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},165.75);tl.fromTo("#pd-s5-2",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},166.03);tl.fromTo("#pd-s5-3",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},166.31);tl.fromTo("#pd-s5-4",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},166.59);tl.fromTo("#pd-s5-5",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},166.87);tl.fromTo("#pd-s5-6",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},167.15);tl.fromTo("#pd-s5-7",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},167.43);tl.fromTo("#pd-s5-8",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},167.71);tl.fromTo("#pd-s5-9",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},167.99);tl.fromTo("#st2-s5",{opacity:0},{opacity:1,duration:0.4},168.27);tl.fromTo("#pd-s5-10",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},168.77);tl.fromTo("#pd-s5-11",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},169.12);tl.fromTo("#pd-s5-12",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},169.47);tl.fromTo("#pd-s5-13",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},169.82);tl.fromTo("#pd-s5-14",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},170.17);tl.fromTo("#pd-s5-15",{opacity:0,scale:1.6,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:0.35,ease:"power2.out"},170.52);tl.to("#sp-s5",{opacity:0.25,duration:2.5},168.77);tl.to("#il-s5",{opacity:0,duration:0.35},173.35033333333334);
+tl.fromTo("#bar-s5",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},164.817);tl.fromTo("#l-s5",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},164.917);tl.fromTo("#t-s5",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},165.067);tl.to("#ov-s5 .ltin, #bar-s5",{opacity:0,duration:0.3},173.35033333333334);
+tl.fromTo("#bar-s6",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},173.95);tl.fromTo("#l-s6",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},174.04999999999998);tl.fromTo("#t-s6",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},174.2);tl.to("#ov-s6 .ltin, #bar-s6",{opacity:0,duration:0.3},181.78333333333333);
+tl.fromTo("#bar-s7",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},182.383);tl.fromTo("#l-s7",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},182.483);tl.fromTo("#t-s7",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},182.633);tl.to("#ov-s7 .ltin, #bar-s7",{opacity:0,duration:0.3},190.28300000000002);
+tl.fromTo("#dim-w0",{opacity:0},{opacity:1,duration:0.5},190.633);tl.fromTo("#k-w0",{opacity:0,x:-40},{opacity:1,x:0,duration:0.6,ease:"power3.out"},190.833);tl.fromTo("#r-w0",{scaleX:0},{scaleX:1,duration:0.7,ease:"power3.inOut"},190.983);tl.fromTo("#h-w0",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},191.133);tl.to("#ov-w0 .pc",{opacity:0,duration:0.4},194.4496666666667);tl.to("#dim-w0",{opacity:0,duration:0.5},194.3996666666667);
+tl.fromTo("#bar-w1",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},195.15);tl.fromTo("#l-w1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},195.25);tl.fromTo("#t-w1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},195.4);tl.to("#ov-w1 .ltin, #bar-w1",{opacity:0,duration:0.3},201.35000000000002);
+tl.fromTo("#bar-w2",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},201.95);tl.fromTo("#l-w2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},202.04999999999998);tl.fromTo("#t-w2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},202.2);tl.to("#ov-w2 .ltin, #bar-w2",{opacity:0,duration:0.3},211.54999999999998);
+tl.fromTo("#dim-e0",{opacity:0},{opacity:1,duration:0.5},211.9);tl.fromTo("#k-e0",{opacity:0,x:-40},{opacity:1,x:0,duration:0.6,ease:"power3.out"},212.1);tl.fromTo("#r-e0",{scaleX:0},{scaleX:1,duration:0.7,ease:"power3.inOut"},212.25);tl.fromTo("#h-e0",{opacity:0,y:40},{opacity:1,y:0,duration:0.8,ease:"power3.out"},212.4);tl.to("#ov-e0 .pc",{opacity:0,duration:0.4},216.38333333333335);tl.to("#dim-e0",{opacity:0,duration:0.5},216.33333333333334);
+tl.fromTo("#bar-e1",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},217.083);tl.fromTo("#l-e1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},217.183);tl.fromTo("#t-e1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},217.333);tl.to("#ov-e1 .ltin, #bar-e1",{opacity:0,duration:0.3},225.74966666666668);
+tl.fromTo("#bar-e2",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},226.35);tl.fromTo("#l-e2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},226.45);tl.fromTo("#t-e2",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},226.6);tl.to("#ov-e2 .ltin, #bar-e2",{opacity:0,duration:0.3},236.38333333333333);
+tl.fromTo("#bar-e3",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},236.983);tl.fromTo("#l-e3",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},237.083);tl.fromTo("#t-e3",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},237.233);tl.to("#ov-e3 .ltin, #bar-e3",{opacity:0,duration:0.3},241.01633333333334);
+tl.fromTo("#bar-e4",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},241.617);tl.fromTo("#l-e4",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},241.71699999999998);tl.fromTo("#t-e4",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},241.867);tl.to("#ov-e4 .ltin, #bar-e4",{opacity:0,duration:0.3},250.917);
+tl.fromTo("#bar-e5",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},251.517);tl.fromTo("#l-e5",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},251.617);tl.fromTo("#t-e5",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},251.767);tl.to("#ov-e5 .ltin, #bar-e5",{opacity:0,duration:0.3},258.8836666666666);
+tl.fromTo("#bar-e6",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},259.483);tl.fromTo("#l-e6",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},259.583);tl.fromTo("#t-e6",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},259.733);tl.to("#ov-e6 .ltin, #bar-e6",{opacity:0,duration:0.3},266.44966666666664);
+tl.fromTo("#bar-e7",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},267.05);tl.fromTo("#l-e7",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},267.15000000000003);tl.fromTo("#t-e7",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},267.3);tl.to("#ov-e7 .ltin, #bar-e7",{opacity:0,duration:0.3},275.51666666666665);
+tl.fromTo("#bar-a0",{scaleY:0},{scaleY:1,duration:0.4,ease:"power3.out"},276.117);tl.fromTo("#l-a0",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},276.21700000000004);tl.fromTo("#t-a0",{opacity:0,x:-30},{opacity:1,x:0,duration:0.6,ease:"power3.out"},276.367);tl.to("#ov-a0 .ltin, #bar-a0",{opacity:0,duration:0.3},285.1503333333333);
+tl.fromTo("#dim-c1",{opacity:0},{opacity:1,duration:0.8},285.5);tl.fromTo("#h-c1",{opacity:0,y:30},{opacity:1,y:0,duration:0.9,ease:"power3.out"},285.9);tl.fromTo("#r-c1",{scaleX:0},{scaleX:1,duration:0.8},286.7);tl.fromTo("#b-c1",{opacity:0},{opacity:1,duration:0.8},289.1);tl.to(["#ov-c1 .tc","#broll"],{opacity:0,duration:1.2},293.2);
+tl.fromTo("#bug-glp",{opacity:0},{opacity:1,duration:0.5},19.133333333333336);
+tl.fromTo("#bug-chem",{opacity:0},{opacity:1,duration:0.5},60.266999999999996);
+tl.fromTo("#bug-spill",{opacity:0},{opacity:1,duration:0.5},133.83333333333331);
+tl.fromTo("#bug-waste",{opacity:0},{opacity:1,duration:0.5},194.99966666666668);
+tl.fromTo("#bug-emer",{opacity:0},{opacity:1,duration:0.5},216.93333333333334);
+window.__timelines["main"]=tl;
+</script></body></html>
