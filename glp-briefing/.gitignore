@@ -1,0 +1,8 @@
+renders/
+.hyperframes/
+assets/vo/
+assets/clips/
+assets/broll.mp4
+assets/music.wav
+assets/gsap.min.js
+__pycache__/
